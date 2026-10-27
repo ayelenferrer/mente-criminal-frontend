@@ -1,19 +1,32 @@
+import { Provider } from 'react-redux'
+import { BrowserRouter, Routes, Route } from 'react-router'
+import { store } from './store/store'
+import Contenedor from './components/Contenedor'
+import ProtectedRoute from './components/ProtectedRoute'
+import Login from './pages/Login'
+import Registro from './pages/Registro'
+import ConfirmarCuenta from './pages/ConfirmarCuenta'
+import Casos from './pages/Casos'
+import NotFound from './pages/NotFound'
+
 const App = () => {
-  return (
-    <main className="pagina">
-      <h1>Mente Criminal</h1>
-      <p>Investigá el caso. Encontrá al culpable.</p>
-
-      <button className="btn">Entrar</button>
-      <button className="btn" disabled>Deshabilitado</button>
-
-      <div className="papel" style={{ marginTop: '2rem' }}>
-        <h2>Informe policial</h2>
-        <p>Víctima: Rodrigo Ibarra, 58 años.</p>
-        <span className="sello">Confidencial</span>
-      </div>
-    </main>
-  )
+    return (
+        <Provider store={store}>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<Contenedor />}>
+                        <Route path="/" element={<Login />} />
+                        <Route path="/registro" element={<Registro />} />
+                        <Route path="/confirmar/:token" element={<ConfirmarCuenta />} />
+                        <Route path="/casos" element={<ProtectedRoute />}>
+                            <Route path="" element={<Casos />} />
+                        </Route>
+                        <Route path="*" element={<NotFound />} />
+                    </Route>
+                </Routes>
+            </BrowserRouter>
+        </Provider>
+    )
 }
 
 export default App
