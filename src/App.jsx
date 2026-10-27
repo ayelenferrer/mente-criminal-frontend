@@ -8,6 +8,7 @@ import Registro from './pages/Registro'
 import ConfirmarCuenta from './pages/ConfirmarCuenta'
 import Casos from './pages/Casos'
 import NotFound from './pages/NotFound'
+import Inicio from './pages/InicioPage'
 
 const App = () => {
     return (
@@ -15,7 +16,8 @@ const App = () => {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<Contenedor />}>
-                        <Route path="/" element={<Login />} />
+                        <Route path="/" element={<Inicio />} />
+                        <Route path="/login" element={<Login />} />
                         <Route path="/registro" element={<Registro />} />
                         <Route path="/confirmar/:token" element={<ConfirmarCuenta />} />
                         <Route path="/casos" element={<ProtectedRoute />}>

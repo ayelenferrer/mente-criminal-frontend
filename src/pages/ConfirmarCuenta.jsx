@@ -45,7 +45,7 @@ const ConfirmarCuenta = () => {
                 <h1>Confirmación de cuenta</h1>
                 {loading && <p>Confirmando tu cuenta...</p>}
                 {mensaje && <p className={esError ? "error-api" : ""}>{mensaje}</p>}
-                {!loading && <Link to="/">Ir a ingresar</Link>}
+                {!loading && <Link to="/login">Ir a ingresar</Link>}
             </div>
         </div>
     )

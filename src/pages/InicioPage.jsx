@@ -1,7 +1,10 @@
-
 import { Link } from 'react-router'
+import { useSelector } from 'react-redux'
 
-const HomePage = () => {
+const Inicio = () => {
+
+  const token = useSelector(state => state.auth.token)
+
   return (
     <main>
       <h1>Mente Criminal</h1>
@@ -14,12 +17,18 @@ const HomePage = () => {
       </p>
 
       <nav>
-        <Link to="/login">Entrar</Link>
-        {' | '}
-        <Link to="/registro">Crear cuenta</Link>
+        {token ? (
+          <Link to="/casos">Ir a los casos</Link>
+        ) : (
+          <>
+            <Link to="/login">Entrar</Link>
+            {' | '}
+            <Link to="/registro">Crear cuenta</Link>
+          </>
+        )}
       </nav>
     </main>
   )
 }
 
-export default HomePage
+export default Inicio
