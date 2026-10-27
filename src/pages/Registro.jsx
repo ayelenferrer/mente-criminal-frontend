@@ -82,7 +82,7 @@ const Registro = () => {
                     {loading ? "Creando..." : "Registrarme"}
                 </button>
 
-                <p>¿Ya tenés cuenta? <Link to="/">Ingresá acá</Link></p>
+                <p>¿Ya tenés cuenta? <Link to="/login">Ingresá acá</Link></p>
             </form>
         </div>
     )
