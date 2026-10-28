@@ -30,7 +30,7 @@ const LoginPage = () => {
       const respuesta = await api.post('/auth/login', datos)
 
       dispatch(guardarSesion(respuesta.data.token))
-      navigate('/')
+      navigate('/dashboard', { replace: true })
     } catch (error) {
       setMensajeError(
         error.response?.data?.message ||

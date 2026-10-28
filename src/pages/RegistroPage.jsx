@@ -36,13 +36,25 @@ const RegistroPage = () => {
 
       setEmailRegistrado(datos.email)
       setRegistroExitoso(true)
-    } catch (error) {
-      const mensaje =
-        error.response?.data?.message ||
-        'No se pudo crear la cuenta. Intentá nuevamente.'
+     } catch (error) {
+    const estado = error.response?.status
+    const mensajeAPI = error.response?.data?.message
 
-      setMensajeError(mensaje)
+    let mensaje = 'No se pudo crear la cuenta. Intentá nuevamente.'
+
+    if (estado === 400) {
+      mensaje =
+        'Revisá los datos ingresados. Verificá que el nombre, el correo y la contraseña cumplan los requisitos.'
+    } else if (estado === 409) {
+      mensaje = 'Ya existe una cuenta registrada con ese correo electrónico.'
+    } else if (!error.response) {
+      mensaje = 'No se pudo conectar con el servidor. Revisá tu conexión e intentá nuevamente.'
+    } else if (mensajeAPI) {
+      mensaje = mensajeAPI
     }
+
+    setMensajeError(mensaje)
+  }
   }
 
   const reenviarConfirmacion = async () => {
