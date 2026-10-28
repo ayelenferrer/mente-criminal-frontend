@@ -1,7 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit'
 
+const leerUsuarioGuardado = () => {
+  try {
+    return JSON.parse(localStorage.getItem('usuario'))
+  } catch {
+    return null
+  }
+}
+
 const initialState = {
   token: localStorage.getItem('token'),
+  usuario: leerUsuarioGuardado(),
 }
 
 const authSlice = createSlice({
@@ -9,12 +18,17 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     guardarSesion: (state, action) => {
-      state.token = action.payload
-      localStorage.setItem('token', action.payload)
+      const { token, usuario } = action.payload
+      state.token = token
+      state.usuario = usuario
+      localStorage.setItem('token', token)
+      localStorage.setItem('usuario', JSON.stringify(usuario))
     },
     cerrarSesion: (state) => {
       state.token = null
+      state.usuario = null
       localStorage.removeItem('token')
+      localStorage.removeItem('usuario')
     },
   },
 })

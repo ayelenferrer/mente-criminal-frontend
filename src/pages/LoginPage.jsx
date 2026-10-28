@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useDispatch } from 'react-redux'
@@ -29,7 +28,12 @@ const LoginPage = () => {
     try {
       const respuesta = await api.post('/auth/login', datos)
 
-      dispatch(guardarSesion(respuesta.data.token))
+      dispatch(
+        guardarSesion({
+          token: respuesta.data.token,
+          usuario: respuesta.data.usuario,
+        }),
+      )
       navigate('/dashboard', { replace: true })
     } catch (error) {
       setMensajeError(

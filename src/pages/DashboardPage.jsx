@@ -1,11 +1,11 @@
-
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router'
 import { cerrarSesion } from '../features/authSlice.js'
 
 const DashboardPage = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const usuario = useSelector((state) => state.auth.usuario)
 
   const handleCerrarSesion = () => {
     dispatch(cerrarSesion())
@@ -16,6 +16,10 @@ const DashboardPage = () => {
     <main>
       <h1>Mente Criminal</h1>
       <h2>Panel de investigaciones</h2>
+
+      <p>
+        Hola, {usuario?.nombre}. Tu plan: {usuario?.plan}
+      </p>
 
       <p>Desde acá vas a poder gestionar tus investigaciones.</p>
 
