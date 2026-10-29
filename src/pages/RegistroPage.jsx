@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useForm } from 'react-hook-form'
@@ -36,25 +35,26 @@ const RegistroPage = () => {
 
       setEmailRegistrado(datos.email)
       setRegistroExitoso(true)
-     } catch (error) {
-    const estado = error.response?.status
-    const mensajeAPI = error.response?.data?.message
+    } catch (error) {
+      const estado = error.response?.status
+      const mensajeAPI = error.response?.data?.message
 
-    let mensaje = 'No se pudo crear la cuenta. Intentá nuevamente.'
+      let mensaje = 'No se pudo crear la cuenta. Intentá nuevamente.'
 
-    if (estado === 400) {
-      mensaje =
-        'Revisá los datos ingresados. Verificá que el nombre, el correo y la contraseña cumplan los requisitos.'
-    } else if (estado === 409) {
-      mensaje = 'Ya existe una cuenta registrada con ese correo electrónico.'
-    } else if (!error.response) {
-      mensaje = 'No se pudo conectar con el servidor. Revisá tu conexión e intentá nuevamente.'
-    } else if (mensajeAPI) {
-      mensaje = mensajeAPI
+      if (estado === 400) {
+        mensaje =
+          'Revisá los datos ingresados. Verificá que el nombre, el correo y la contraseña cumplan los requisitos.'
+      } else if (estado === 409) {
+        mensaje = 'Ya existe una cuenta registrada con ese correo electrónico.'
+      } else if (!error.response) {
+        mensaje =
+          'No se pudo conectar con el servidor. Revisá tu conexión e intentá nuevamente.'
+      } else if (mensajeAPI) {
+        mensaje = mensajeAPI
+      }
+
+      setMensajeError(mensaje)
     }
-
-    setMensajeError(mensaje)
-  }
   }
 
   const reenviarConfirmacion = async () => {
@@ -83,24 +83,20 @@ const RegistroPage = () => {
   if (registroExitoso) {
     return (
       <main>
-        <h1>Mente Criminal</h1>
-        <h2>Revisá tu correo</h2>
-
+        <h1>Revisá tu correo</h1>
         <p>
-          Tu registro se realizó correctamente. Revisá tu correo electrónico
-          para confirmar tu cuenta antes de iniciar sesión.
+          Creamos tu cuenta. Abrí el enlace que te enviamos para confirmarla
+          antes de entrar.
         </p>
 
-        <p>Correo: {emailRegistrado}</p>
+        <p>{emailRegistrado}</p>
 
         <button
           type="button"
           onClick={reenviarConfirmacion}
           disabled={reenviando}
         >
-          {reenviando
-            ? 'Enviando solicitud...'
-            : 'Reenviar correo de confirmación'}
+          {reenviando ? 'Enviando...' : 'Reenviar correo de confirmación'}
         </button>
 
         {mensajeReenvio && <p role="status">{mensajeReenvio}</p>}
@@ -114,32 +110,46 @@ const RegistroPage = () => {
 
   return (
     <main>
-      <h1>Mente Criminal</h1>
-      <p>Investigá el caso. Encontrá al culpable.</p>
-
-      <h2>Crear cuenta</h2>
+      <h1>Crear cuenta</h1>
+      <p>Empezá a resolver casos.</p>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <label htmlFor="nombre">Nombre</label>
-        <input id="nombre" type="text" {...register('nombre')} />
+        <input
+          id="nombre"
+          type="text"
+          autoComplete="name"
+          {...register('nombre')}
+        />
         {errors.nombre && <p>{errors.nombre.message}</p>}
 
         <label htmlFor="email">Correo electrónico</label>
-        <input id="email" type="email" {...register('email')} />
+        <input
+          id="email"
+          type="email"
+          autoComplete="email"
+          {...register('email')}
+        />
         {errors.email && <p>{errors.email.message}</p>}
 
         <label htmlFor="password">Contraseña</label>
         <input
           id="password"
           type="password"
+          autoComplete="new-password"
           {...register('password', { deps: ['repeatPassword'] })}
         />
-        {errors.password && <p>{errors.password.message}</p>}
+        {errors.password ? (
+          <p>{errors.password.message}</p>
+        ) : (
+          <p>Mínimo 6 caracteres, con al menos una letra y un número.</p>
+        )}
 
         <label htmlFor="repeatPassword">Repetir contraseña</label>
         <input
           id="repeatPassword"
           type="password"
+          autoComplete="new-password"
           {...register('repeatPassword')}
         />
         {errors.repeatPassword && dirtyFields.repeatPassword && (

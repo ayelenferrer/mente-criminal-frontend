@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useDispatch } from 'react-redux'
 import { useForm } from 'react-hook-form'
+import { joiResolver } from '@hookform/resolvers/joi'
 import api from '../api/api.js'
 import { guardarSesion } from '../features/authSlice.js'
+import { esquemaLogin } from '../validators/auth.validators.js'
 
 const LoginPage = () => {
   const [mensajeError, setMensajeError] = useState('')
@@ -15,6 +17,7 @@ const LoginPage = () => {
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
   } = useForm({
+    resolver: joiResolver(esquemaLogin),
     mode: 'onChange',
     defaultValues: {
       email: '',
@@ -45,19 +48,16 @@ const LoginPage = () => {
 
   return (
     <main>
-      <h1>Mente Criminal</h1>
-      <p>Investigá el caso. Encontrá al culpable.</p>
-
-      <h2>Iniciar sesión</h2>
+      <h1>Iniciar Sesión</h1>
+      <p>Seguí con tus investigaciones.</p>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <label htmlFor="email">Correo electrónico</label>
         <input
           id="email"
           type="email"
-          {...register('email', {
-            required: 'Ingresá tu correo electrónico.',
-          })}
+          autoComplete="email"
+          {...register('email')}
         />
         {errors.email && <p>{errors.email.message}</p>}
 
@@ -65,9 +65,8 @@ const LoginPage = () => {
         <input
           id="password"
           type="password"
-          {...register('password', {
-            required: 'Ingresá tu contraseña.',
-          })}
+          autoComplete="current-password"
+          {...register('password')}
         />
         {errors.password && <p>{errors.password.message}</p>}
 

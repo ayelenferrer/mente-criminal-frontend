@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router'
 
 const HomePage = () => {
@@ -14,9 +13,9 @@ const HomePage = () => {
       </p>
 
       <nav>
-        <Link to="/login">Entrar</Link>
+        <Link to="/login">Iniciar sesión</Link>
         {' | '}
-        <Link to="/registro">Crear cuenta</Link>
+        <Link to="/registro">Registrarse</Link>
       </nav>
     </main>
   )
