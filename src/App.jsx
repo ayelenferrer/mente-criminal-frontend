@@ -9,28 +9,30 @@ import RegistroPage from './pages/RegistroPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import ConfirmarCuentaPage from './pages/ConfirmarCuentaPage.jsx'
 
 const App = () => {
-  return (
-    <Provider store={store}>
-      <BrowserRouter>
-        <Routes>
-          {/* Rutas públicas */}
-          <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/registro" element={<RegistroPage />} />
+    return (
+        <Provider store={store}>
+            <BrowserRouter>
+                <Routes>
+                    {/* Rutas públicas */}
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/registro" element={<RegistroPage />} />
+                    <Route path="/confirmar/:token" element={<ConfirmarCuentaPage />} />
 
-          {/* Rutas privadas */}
-          <Route element={<ProtectedRoute />}>
-            <Route path="/dashboard" element={<DashboardPage />} />
-          </Route>
+                    {/* Rutas privadas */}
+                    <Route element={<ProtectedRoute />}>
+                        <Route path="/dashboard" element={<DashboardPage />} />
+                    </Route>
 
-          {/* Ruta inexistente */}
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </BrowserRouter>
-    </Provider>
-  )
+                    {/* Ruta inexistente */}
+                    <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+            </BrowserRouter>
+        </Provider>
+    )
 }
 
 export default App
