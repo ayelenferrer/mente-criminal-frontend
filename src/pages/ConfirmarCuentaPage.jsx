@@ -46,14 +46,27 @@ const ConfirmarCuentaPage = () => {
             })
     }, [])
 
-    return (
-        <main>
-            <h1>Mente Criminal</h1>
-            <h2>Confirmación de cuenta</h2>
+        return (
+        <main className="acceso">
+            <Link to="/" className="acceso__marca">Mente Criminal</Link>
 
-            {loading && <p>Confirmando tu cuenta...</p>}
-            {mensaje && <p role={esError ? 'alert' : 'status'}>{mensaje}</p>}
-            {!loading && <Link to="/login">Ir a iniciar sesión</Link>}
+            <section className="ficha">
+                <h1>Confirmación de cuenta</h1>
+
+                {loading && <p className="ficha__bajada">Confirmando tu cuenta...</p>}
+
+                {mensaje && (
+                    <p className={esError ? 'alerta' : 'aviso'} role={esError ? 'alert' : 'status'}>
+                        {mensaje}
+                    </p>
+                )}
+
+                {!loading && (
+                    <p className="ficha__pie">
+                        <Link to="/login">Ir a iniciar sesión</Link>
+                    </p>
+                )}
+            </section>
         </main>
     )
 }
