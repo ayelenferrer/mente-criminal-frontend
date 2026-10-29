@@ -5,6 +5,7 @@ import { guardarInvestigaciones } from '../features/investigacionesSlice.js'
 import { guardarCasos } from '../features/casosSlice.js'
 import ListadoInvestigaciones from '../components/dashboard/ListadoInvestigaciones.jsx'
 import UsoPlan from '../components/dashboard/UsoPlan.jsx'
+import GraficoEstados from '../components/dashboard/GraficoEstados.jsx'
 
 const DashboardPage = () => {
   const [cargando, setCargando] = useState(true)
@@ -49,6 +50,8 @@ const DashboardPage = () => {
       {!cargando && !errorCarga && (
         <>
           <UsoPlan />
+
+          <GraficoEstados />
 
           <h2>Mis investigaciones</h2>
           <ListadoInvestigaciones />
