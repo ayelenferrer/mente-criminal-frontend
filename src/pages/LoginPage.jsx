@@ -6,6 +6,7 @@ import { joiResolver } from '@hookform/resolvers/joi'
 import api from '../api/api.js'
 import { guardarSesion } from '../features/authSlice.js'
 import { esquemaLogin } from '../validators/auth.validators.js'
+import AuthLayout from '../components/AuthLayout.jsx'
 
 const LoginPage = () => {
   const [mensajeError, setMensajeError] = useState('')
@@ -47,40 +48,57 @@ const LoginPage = () => {
   }
 
   return (
-    <main>
-      <h1>Iniciar Sesión</h1>
-      <p>Seguí con tus investigaciones.</p>
+    <AuthLayout
+      etiqueta="Identificación de agente"
+      titulo="Iniciar sesión"
+      subtitulo="> Ingresá tus credenciales para abrir tus casos."
+    >
+      <form className="auth__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        {mensajeError && (
+          <p className="auth__error" role="alert">
+            {mensajeError}
+          </p>
+        )}
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <label htmlFor="email">Correo electrónico</label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          {...register('email')}
-        />
-        {errors.email && <p>{errors.email.message}</p>}
+        <div className="auth__campo">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            {...register('email')}
+          />
+          {errors.email && (
+            <p className="auth__campo-error">{errors.email.message}</p>
+          )}
+        </div>
 
-        <label htmlFor="password">Contraseña</label>
-        <input
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          {...register('password')}
-        />
-        {errors.password && <p>{errors.password.message}</p>}
+        <div className="auth__campo">
+          <label htmlFor="password">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            {...register('password')}
+          />
+          {errors.password && (
+            <p className="auth__campo-error">{errors.password.message}</p>
+          )}
+        </div>
 
-        {mensajeError && <p role="alert">{mensajeError}</p>}
-
-        <button type="submit" disabled={!isValid || isSubmitting}>
+        <button
+          type="submit"
+          className="btn auth__btn"
+          disabled={!isValid || isSubmitting}
+        >
           {isSubmitting ? 'Ingresando...' : 'Entrar'}
         </button>
       </form>
 
-      <p>
-        ¿Todavía no tenés cuenta? <Link to="/registro">Registrate</Link>
+      <p className="auth__pie">
+        ¿No tenés cuenta? <Link to="/registro">Crear cuenta gratis</Link>
       </p>
-    </main>
+    </AuthLayout>
   )
 }
 

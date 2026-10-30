@@ -14,15 +14,15 @@ const Contenedor = () => {
 
   return (
     <>
-      <header>
-        <Link to="/">Mente Criminal</Link>
+      {token && (
+        <header>
+          <Link to="/">Mente Criminal</Link>
 
-        {token && (
           <button type="button" onClick={handleCerrarSesion}>
             Cerrar sesión
           </button>
-        )}
-      </header>
+        </header>
+      )}
 
       <Outlet />
     </>
