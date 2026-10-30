@@ -360,3 +360,33 @@
   );
   opacity: 0.92;
 }
+
+
+/* ---------- Registro: avisos y estados ---------- */
+.auth__campo-ok {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--verde);
+}
+
+.auth__email {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed rgba(108, 197, 208, 0.45);
+  border-radius: 4px;
+  background: rgba(11, 21, 29, 0.7);
+  font-family: var(--fuente-maquina);
+  color: var(--ambar);
+  word-break: break-all;
+}
+
+.auth__aviso {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(122, 217, 165, 0.5);
+  border-left-width: 4px;
+  border-radius: 4px;
+  background: rgba(122, 217, 165, 0.1);
+  color: #cdeedd;
+  font-size: 0.95rem;
+}

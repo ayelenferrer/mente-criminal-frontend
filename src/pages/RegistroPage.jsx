@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { joiResolver } from '@hookform/resolvers/joi'
 import api from '../api/api.js'
 import { esquemaRegistro } from '../validators/auth.validators.js'
+import AuthLayout from '../components/AuthLayout.jsx'
 
 const RegistroPage = () => {
   const [mensajeError, setMensajeError] = useState('')
@@ -82,91 +83,126 @@ const RegistroPage = () => {
 
   if (registroExitoso) {
     return (
-      <main>
-        <h1>Revisá tu correo</h1>
-        <p>
-          Creamos tu cuenta. Abrí el enlace que te enviamos para confirmarla
-          antes de entrar.
-        </p>
+      <AuthLayout
+        etiqueta="Solicitud enviada"
+        titulo="Revisá tu correo"
+        subtitulo="> Falta un paso para activar tu acceso."
+      >
+        <div className="auth__form">
+          <p>
+            Creamos tu cuenta. Abrí el enlace que te enviamos para confirmarla
+            antes de entrar.
+          </p>
 
-        <p>{emailRegistrado}</p>
+          <p className="auth__email">{emailRegistrado}</p>
 
-        <button
-          type="button"
-          onClick={reenviarConfirmacion}
-          disabled={reenviando}
-        >
-          {reenviando ? 'Enviando...' : 'Reenviar correo de confirmación'}
-        </button>
+          <button
+            type="button"
+            className="btn auth__btn"
+            onClick={reenviarConfirmacion}
+            disabled={reenviando}
+          >
+            {reenviando ? 'Enviando...' : 'Reenviar correo de confirmación'}
+          </button>
 
-        {mensajeReenvio && <p role="status">{mensajeReenvio}</p>}
+          {mensajeReenvio && (
+            <p className="auth__aviso" role="status">
+              {mensajeReenvio}
+            </p>
+          )}
+        </div>
 
-        <p>
+        <p className="auth__pie">
           <Link to="/login">Ir a iniciar sesión</Link>
         </p>
-      </main>
+      </AuthLayout>
     )
   }
 
   return (
-    <main>
-      <h1>Crear cuenta</h1>
-      <p>Empezá a resolver casos.</p>
-
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <label htmlFor="nombre">Nombre</label>
-        <input
-          id="nombre"
-          type="text"
-          autoComplete="name"
-          {...register('nombre')}
-        />
-        {errors.nombre && <p>{errors.nombre.message}</p>}
-
-        <label htmlFor="email">Correo electrónico</label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          {...register('email')}
-        />
-        {errors.email && <p>{errors.email.message}</p>}
-
-        <label htmlFor="password">Contraseña</label>
-        <input
-          id="password"
-          type="password"
-          autoComplete="new-password"
-          {...register('password', { deps: ['repeatPassword'] })}
-        />
-        {errors.password ? (
-          <p>{errors.password.message}</p>
-        ) : (
-          <p>Mínimo 6 caracteres, con al menos una letra y un número.</p>
+    <AuthLayout
+      etiqueta="Alta de agente"
+      titulo="Crear cuenta"
+      subtitulo="> Empezá a resolver casos."
+    >
+      <form className="auth__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        {mensajeError && (
+          <p className="auth__error" role="alert">
+            {mensajeError}
+          </p>
         )}
 
-        <label htmlFor="repeatPassword">Repetir contraseña</label>
-        <input
-          id="repeatPassword"
-          type="password"
-          autoComplete="new-password"
-          {...register('repeatPassword')}
-        />
-        {errors.repeatPassword && dirtyFields.repeatPassword && (
-          <p>{errors.repeatPassword.message}</p>
-        )}
+        <div className="auth__campo">
+          <label htmlFor="nombre">Nombre</label>
+          <input
+            id="nombre"
+            type="text"
+            autoComplete="name"
+            {...register('nombre')}
+          />
+          {errors.nombre && (
+            <p className="auth__campo-error">{errors.nombre.message}</p>
+          )}
+        </div>
 
-        {mensajeError && <p role="alert">{mensajeError}</p>}
+        <div className="auth__campo">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            {...register('email')}
+          />
+          {errors.email && (
+            <p className="auth__campo-error">{errors.email.message}</p>
+          )}
+        </div>
 
-        <button type="submit" disabled={!isValid || isSubmitting}>
+        <div className="auth__campo">
+          <label htmlFor="password">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            autoComplete="new-password"
+            {...register('password', { deps: ['repeatPassword'] })}
+          />
+          {errors.password ? (
+            <p className="auth__campo-error">{errors.password.message}</p>
+          ) : dirtyFields.password ? (
+            <p className="auth__campo-ok">Contraseña válida.</p>
+          ) : (
+            <p className="auth__ayuda">
+              Mínimo 6 caracteres, con al menos una letra y un número.
+            </p>
+          )}
+        </div>
+
+        <div className="auth__campo">
+          <label htmlFor="repeatPassword">Repetir contraseña</label>
+          <input
+            id="repeatPassword"
+            type="password"
+            autoComplete="new-password"
+            {...register('repeatPassword')}
+          />
+          {errors.repeatPassword && dirtyFields.repeatPassword && (
+            <p className="auth__campo-error">{errors.repeatPassword.message}</p>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          className="btn auth__btn"
+          disabled={!isValid || isSubmitting}
+        >
           {isSubmitting ? 'Creando cuenta...' : 'Crear cuenta'}
         </button>
       </form>
 
-      <p>
-        ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
+      <p className="auth__pie">
+        ¿Ya tenés cuenta? <Link to="/login">Iniciar sesión</Link>
       </p>
-    </main>
+    </AuthLayout>
   )
 }
 
