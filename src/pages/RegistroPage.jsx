@@ -1,17 +1,14 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useForm } from 'react-hook-form'
 import { joiResolver } from '@hookform/resolvers/joi'
 import api from '../api/api.js'
 import { esquemaRegistro } from '../validators/auth.validators.js'
 
 const RegistroPage = () => {
+    const navigate = useNavigate()
     const [mensajeError, setMensajeError] = useState('')
-    const [mensajeReenvio, setMensajeReenvio] = useState('')
-    const [emailRegistrado, setEmailRegistrado] = useState('')
-    const [registroExitoso, setRegistroExitoso] = useState(false)
-    const [reenviando, setReenviando] = useState(false)
 
     const {
         register,
@@ -33,9 +30,7 @@ const RegistroPage = () => {
 
         try {
             await api.post('/auth/register', datos)
-
-            setEmailRegistrado(datos.email)
-            setRegistroExitoso(true)
+            navigate('/confirmar-cuenta', { state: { email: datos.email } })
         } catch (error) {
             const estado = error.response?.status
             const mensajeAPI = error.response?.data?.message
@@ -55,62 +50,6 @@ const RegistroPage = () => {
 
             setMensajeError(mensaje)
         }
-    }
-
-    const reenviarConfirmacion = async () => {
-        setMensajeReenvio('')
-        setReenviando(true)
-
-        try {
-            const respuesta = await api.post('/auth/reenviar-confirmacion', {
-                email: emailRegistrado,
-            })
-
-            setMensajeReenvio(
-                respuesta.data?.message ||
-                'Si el correo corresponde a una cuenta registrada, recibirás las instrucciones de confirmación.',
-            )
-        } catch (error) {
-            setMensajeReenvio(
-                error.response?.data?.message ||
-                'No se pudo solicitar el reenvío. Intentá nuevamente.',
-            )
-        } finally {
-            setReenviando(false)
-        }
-    }
-
-    if (registroExitoso) {
-        return (
-            <main className="acceso">
-                <Link to="/" className="acceso__marca">Mente Criminal</Link>
-
-                <section className="ficha">
-                    <h1>Revisá tu correo</h1>
-                    <p className="ficha__bajada">
-                        Creamos tu cuenta. Abrí el enlace que te enviamos para confirmarla
-                        antes de entrar.
-                    </p>
-
-                    <p className="ficha__correo">{emailRegistrado}</p>
-
-                    <button
-                        type="button"
-                        className="btn btn--secundario"
-                        onClick={reenviarConfirmacion}
-                        disabled={reenviando}
-                    >
-                        {reenviando ? 'Enviando...' : 'Reenviar correo de confirmación'}
-                    </button>
-
-                    {mensajeReenvio && <p className="aviso" role="status">{mensajeReenvio}</p>}
-
-                    <p className="ficha__pie">
-                        <Link to="/login">Ir a iniciar sesión</Link>
-                    </p>
-                </section>
-            </main>
-        )
     }
 
     return (
