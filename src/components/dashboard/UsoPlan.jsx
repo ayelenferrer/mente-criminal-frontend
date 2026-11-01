@@ -1,18 +1,18 @@
 import { useSelector } from 'react-redux'
 import { ArcElement, Chart as ChartJS, Legend, Tooltip } from 'chart.js'
 import { Doughnut } from 'react-chartjs-2'
+import { LIMITE_PLUS } from '../../utils/constantes.js'
 
 // Chart.js solo carga las piezas que registramos: un gráfico de arcos, leyenda y tooltip
 ChartJS.register(ArcElement, Tooltip, Legend)
 
-// Mismo límite que aplica la API para el plan plus
-const LIMITE_PLUS = 4
-
 const opciones = {
   responsive: true,
+  maintainAspectRatio: false,
+  cutout: '74%',
   plugins: {
     legend: {
-      position: 'top',
+      display: false,
     },
   },
 }
@@ -23,10 +23,12 @@ const UsoPlan = () => {
 
   if (plan === 'premium') {
     return (
-      <section>
-        <h2>Uso del plan</h2>
-        <p>Plan premium: investigaciones ilimitadas.</p>
-        <p>Investigaciones iniciadas: {usadas}</p>
+      <section className="panel__tarjeta">
+        <h2 className="panel__tarjeta-titulo">Uso del plan</h2>
+        <p className="panel__cifra">{usadas}</p>
+        <p className="panel__texto">
+          investigaciones iniciadas. Con el plan premium no tenés límite.
+        </p>
       </section>
     )
   }
@@ -40,30 +42,38 @@ const UsoPlan = () => {
       {
         label: 'Investigaciones',
         data: [usadas, disponibles],
-        backgroundColor: ['#CB4335', '#27AE60'],
-        borderWidth: 1,
+        backgroundColor: ['#f2b84b', 'rgba(233, 240, 244, 0.1)'],
+        borderWidth: 0,
       },
     ],
   }
 
   return (
-    <section>
-      <h2>Uso del plan</h2>
-      <p>
-        Plan plus: usaste {usadas} de {LIMITE_PLUS} investigaciones ({porcentaje}%).
-      </p>
+    <section className="panel__tarjeta">
+      <h2 className="panel__tarjeta-titulo">Uso del plan</h2>
 
-      <div style={{ maxWidth: '240px' }}>
+      <div
+        className="panel__dona"
+        role="img"
+        aria-label={`Usaste ${usadas} de ${LIMITE_PLUS} investigaciones`}
+      >
         <Doughnut data={datos} options={opciones} />
+        <p className="panel__dona-centro">
+          <strong>{porcentaje}%</strong>
+          <span>usado</span>
+        </p>
       </div>
 
+      <p className="panel__texto">
+        Usaste <strong>{usadas} de {LIMITE_PLUS}</strong> investigaciones del plan
+        plus. Las eliminadas también cuentan para el límite.
+      </p>
+
       {usadas >= LIMITE_PLUS && (
-        <p role="alert">
+        <p className="panel__alerta" role="alert">
           Alcanzaste el límite de tu plan. Pasate a premium para seguir investigando.
         </p>
       )}
-
-      <p>Las investigaciones eliminadas también cuentan para el límite.</p>
     </section>
   )
 }

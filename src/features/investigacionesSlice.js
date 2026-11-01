@@ -15,8 +15,19 @@ const investigacionesSlice = createSlice({
       state.total = action.payload.total
       state.usadas = action.payload.usadas
     },
+    // "usadas" no baja: la API cuenta las eliminadas para el límite del plan
+    quitarInvestigacion: (state, action) => {
+      state.items = state.items.filter((i) => i._id !== action.payload)
+      state.total -= 1
+    },
+    reemplazarInvestigacion: (state, action) => {
+      state.items = state.items.map((i) =>
+        i._id === action.payload._id ? action.payload : i,
+      )
+    },
   },
 })
 
-export const { guardarInvestigaciones } = investigacionesSlice.actions
+export const { guardarInvestigaciones, quitarInvestigacion, reemplazarInvestigacion } =
+  investigacionesSlice.actions
 export default investigacionesSlice.reducer

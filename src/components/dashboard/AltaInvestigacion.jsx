@@ -5,9 +5,7 @@ import { joiResolver } from '@hookform/resolvers/joi'
 import api from '../../api/api.js'
 import { guardarInvestigaciones } from '../../features/investigacionesSlice.js'
 import { esquemaAlta } from '../../validators/investigaciones.validators.js'
-
-// Mismo límite que aplica la API para el plan plus
-const LIMITE_PLUS = 4
+import { LIMITE_PLUS } from '../../utils/constantes.js'
 
 const AltaInvestigacion = () => {
   const [mensajeError, setMensajeError] = useState('')
@@ -46,7 +44,7 @@ const AltaInvestigacion = () => {
       dispatch(guardarInvestigaciones(respuesta.data))
 
       reset()
-      setMensajeExito('Investigación iniciada.')
+      setMensajeExito('Investigación iniciada. ¡Suerte, detective!')
     } catch (error) {
       setMensajeError(
         error.response?.data?.message ||
@@ -57,9 +55,9 @@ const AltaInvestigacion = () => {
 
   if (limiteAlcanzado) {
     return (
-      <section>
-        <h2>Nueva investigación</h2>
-        <p>
+      <section className="panel__tarjeta">
+        <h2 className="panel__tarjeta-titulo">Nueva investigación</h2>
+        <p className="panel__texto">
           No podés iniciar más investigaciones con tu plan actual. Pasate a
           premium para seguir investigando.
         </p>
@@ -69,33 +67,46 @@ const AltaInvestigacion = () => {
 
   if (casos.length === 0) {
     return (
-      <section>
-        <h2>Nueva investigación</h2>
-        <p>Todavía no hay casos publicados para investigar.</p>
+      <section className="panel__tarjeta">
+        <h2 className="panel__tarjeta-titulo">Nueva investigación</h2>
+        <p className="panel__texto">Todavía no hay casos publicados para investigar.</p>
       </section>
     )
   }
 
   return (
-    <section>
-      <h2>Nueva investigación</h2>
+    <section className="panel__tarjeta">
+      <h2 className="panel__tarjeta-titulo">Nueva investigación</h2>
+      <p className="panel__texto">
+        Elegí un caso publicado y abrí un expediente nuevo.
+      </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <label htmlFor="caso">Caso a investigar</label>
-        <select id="caso" {...register('caso')}>
-          <option value="">Elegí un caso</option>
-          {casos.map((caso) => (
-            <option key={caso._id} value={caso._id}>
-              {caso.titulo}
-            </option>
-          ))}
-        </select>
-        {errors.caso && <p>{errors.caso.message}</p>}
+      <form className="panel__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div className="panel__campo">
+          <label htmlFor="caso">Caso a investigar</label>
+          <select id="caso" {...register('caso')}>
+            <option value="">Elegí un caso</option>
+            {casos.map((caso) => (
+              <option key={caso._id} value={caso._id}>
+                {caso.titulo}
+              </option>
+            ))}
+          </select>
+          {errors.caso && <p className="auth__campo-error">{errors.caso.message}</p>}
+        </div>
 
-        {mensajeError && <p role="alert">{mensajeError}</p>}
-        {mensajeExito && <p>{mensajeExito}</p>}
+        {mensajeError && (
+          <p className="auth__error" role="alert">
+            {mensajeError}
+          </p>
+        )}
+        {mensajeExito && (
+          <p className="panel__exito" role="status">
+            {mensajeExito}
+          </p>
+        )}
 
-        <button type="submit" disabled={!isValid || isSubmitting}>
+        <button type="submit" className="btn" disabled={!isValid || isSubmitting}>
           {isSubmitting ? 'Iniciando...' : 'Iniciar investigación'}
         </button>
       </form>

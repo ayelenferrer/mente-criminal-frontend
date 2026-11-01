@@ -8,3 +8,11 @@ export const esquemaAlta = Joi.object({
     'any.required': 'Elegí un caso para investigar.',
   }),
 })
+
+
+export const esquemaNotas = Joi.object({
+  notas: Joi.string().max(500).allow('').required().messages({
+    'string.max': 'Las notas no pueden tener más de {#limit} caracteres.',
+    'any.required': 'Las notas son obligatorias.',
+  }),
+})

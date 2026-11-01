@@ -4,10 +4,12 @@ import { store } from './store/store.js'
 
 import Contenedor from './components/Contenedor.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import LayoutDashboard from './components/dashboard/LayoutDashboard.jsx'
 import HomePage from './pages/InicioPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegistroPage from './pages/RegistroPage.jsx'
-import DashboardPage from './pages/DashboardPage.jsx'
+import ResumenPage from './pages/ResumenPage.jsx'
+import MisInvestigacionesPage from './pages/MisInvestigacionesPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 const App = () => {
@@ -23,7 +25,10 @@ const App = () => {
 
             {/* Rutas privadas */}
             <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/dashboard" element={<LayoutDashboard />}>
+                <Route index element={<ResumenPage />} />
+                <Route path="investigaciones" element={<MisInvestigacionesPage />} />
+              </Route>
             </Route>
 
             {/* Ruta inexistente */}

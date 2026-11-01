@@ -86,7 +86,6 @@ const RegistroPage = () => {
       <AuthLayout
         etiqueta="Solicitud enviada"
         titulo="Revisá tu correo"
-        subtitulo="> Falta un paso para activar tu acceso."
       >
         <div className="auth__form">
           <p>
@@ -123,7 +122,6 @@ const RegistroPage = () => {
     <AuthLayout
       etiqueta="Alta de agente"
       titulo="Crear cuenta"
-      subtitulo="> Empezá a resolver casos."
     >
       <form className="auth__form" onSubmit={handleSubmit(onSubmit)} noValidate>
         {mensajeError && (

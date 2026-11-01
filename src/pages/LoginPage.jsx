@@ -51,7 +51,6 @@ const LoginPage = () => {
     <AuthLayout
       etiqueta="Identificación de agente"
       titulo="Iniciar sesión"
-      subtitulo="> Ingresá tus credenciales para abrir tus casos."
     >
       <form className="auth__form" onSubmit={handleSubmit(onSubmit)} noValidate>
         {mensajeError && (

@@ -28,11 +28,18 @@ const handleLeave = (evento, item, legend) => {
 
 const opciones = {
   responsive: true,
+  maintainAspectRatio: false,
   plugins: {
     legend: {
-      position: 'top',
+      position: 'bottom',
       onHover: handleHover,
       onLeave: handleLeave,
+      labels: {
+        color: '#b4c3cd',
+        font: { family: 'Barlow', size: 13 },
+        usePointStyle: true,
+        padding: 16,
+      },
     },
   },
 }
@@ -42,9 +49,11 @@ const GraficoEstados = () => {
 
   if (investigaciones.length === 0) {
     return (
-      <section>
-        <h2>Mis investigaciones por estado</h2>
-        <p>Cuando empieces a investigar, vas a ver acá el gráfico.</p>
+      <section className="panel__tarjeta">
+        <h2 className="panel__tarjeta-titulo">Investigaciones por estado</h2>
+        <p className="panel__texto">
+          Cuando empieces a investigar, vas a ver acá cómo te va en cada caso.
+        </p>
       </section>
     )
   }
@@ -58,22 +67,23 @@ const GraficoEstados = () => {
   ).length
 
   const datos = {
-    labels: ['En curso', 'Resueltas: correctas', 'Resueltas: incorrectas'],
+    labels: ['En curso', 'Correctas', 'Incorrectas'],
     datasets: [
       {
         label: 'Investigaciones',
         data: [enCurso, correctas, incorrectas],
-        backgroundColor: ['#F1C40F', '#27AE60', '#CB4335'],
-        borderWidth: 1,
+        backgroundColor: ['#f2b84b', '#7ad9a5', '#c0574a'],
+        borderColor: '#0e1922',
+        borderWidth: 2,
       },
     ],
   }
 
   return (
-    <section>
-      <h2>Mis investigaciones por estado</h2>
+    <section className="panel__tarjeta">
+      <h2 className="panel__tarjeta-titulo">Investigaciones por estado</h2>
 
-      <div style={{ maxWidth: '240px' }}>
+      <div className="panel__torta">
         <Pie data={datos} options={opciones} />
       </div>
     </section>
