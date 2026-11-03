@@ -1,33 +1,38 @@
 import { Link } from 'react-router'
 
 const NotFoundPage = () => {
-    return (
-        <main className="not-found">
-            <section className="not-found__contenido">
-                <div className="not-found__icono" aria-hidden="true">
-                    <svg
-                        width="36"
-                        height="36"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <circle cx="11" cy="11" r="7" />
-                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                    </svg>
-                </div>
+  return (
+    <main className="inicio">
+      <header className="inicio__barra">
+        <div className="inicio__contenedor inicio__barra-interior">
+          <Link to="/" className="auth__logo">
+            Mente <span>Criminal</span>
+          </Link>
+        </div>
+      </header>
 
-                <p className="not-found__codigo">Error 404</p>
-                <h1>Página no encontrada</h1>
-                <p>La ruta no existe dentro de Mente Criminal.</p>
+      <section className="inicio__contenedor no-encontrada">
+        <div>
+          <p className="inicio__eyebrow">Error 404</p>
 
-                <Link to="/" className="btn">Volver al inicio</Link>
-            </section>
-        </main>
-    )
+          <h1 className="inicio__titulo">
+            Página
+            <span>no encontrada.</span>
+          </h1>
+
+          <p className="inicio__bajada">
+            La ruta que buscás no existe dentro de Mente Criminal.
+          </p>
+
+          <Link to="/" className="btn">
+            Volver al inicio
+          </Link>
+        </div>
+      </section>
+
+      <div className="auth__cinta" aria-hidden="true"></div>
+    </main>
+  )
 }
 
 export default NotFoundPage

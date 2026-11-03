@@ -2,37 +2,44 @@ import { BrowserRouter, Routes, Route } from 'react-router'
 import { Provider } from 'react-redux'
 import { store } from './store/store.js'
 
+import Contenedor from './components/Contenedor.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import LayoutDashboard from './components/dashboard/LayoutDashboard.jsx'
 import HomePage from './pages/InicioPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegistroPage from './pages/RegistroPage.jsx'
-import ConfirmarCuentaPage from './pages/ConfirmarCuentaPage.jsx'
-import DashboardPage from './pages/DashboardPage.jsx'
+import ResumenPage from './pages/ResumenPage.jsx'
+import MisInvestigacionesPage from './pages/MisInvestigacionesPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
-import ProtectedRoute from './components/ProtectedRoute.jsx'
+import ConfirmarCuentaPage from './pages/ConfirmarCuentaPage.jsx'
 
 const App = () => {
-    return (
-        <Provider store={store}>
-            <BrowserRouter>
-                <Routes>
-                    {/* Rutas públicas */}
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/login" element={<LoginPage />} />
-                    <Route path="/registro" element={<RegistroPage />} />
-                    <Route path="/confirmar-cuenta" element={<ConfirmarCuentaPage />} />
-                    <Route path="/confirmar/:token" element={<ConfirmarCuentaPage />} />
+  return (
+    <Provider store={store}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Contenedor />}>
+            {/* Rutas públicas */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/registro" element={<RegistroPage />} />
+            <Route path="/confirmar/:token" element={<ConfirmarCuentaPage />} />
 
-                    {/* Rutas privadas */}
-                    <Route element={<ProtectedRoute />}>
-                        <Route path="/dashboard" element={<DashboardPage />} />
-                    </Route>
+            {/* Rutas privadas */}
+            <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<LayoutDashboard />}>
+                <Route index element={<ResumenPage />} />
+                <Route path="investigaciones" element={<MisInvestigacionesPage />} />
+              </Route>
+            </Route>
 
-                    {/* Ruta inexistente */}
-                    <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-            </BrowserRouter>
-        </Provider>
-    )
+            {/* Ruta inexistente */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </Provider>
+  )
 }
 
 export default App

@@ -2,94 +2,103 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useDispatch } from 'react-redux'
 import { useForm } from 'react-hook-form'
+import { joiResolver } from '@hookform/resolvers/joi'
 import api from '../api/api.js'
 import { guardarSesion } from '../features/authSlice.js'
-import { joiResolver } from '@hookform/resolvers/joi'
-import { loginSchema } from '../validators/auth.validators.js'
+import { esquemaLogin } from '../validators/auth.validators.js'
+import AuthLayout from '../components/AuthLayout.jsx'
 
 const LoginPage = () => {
-    const [mensajeError, setMensajeError] = useState('')
-    const dispatch = useDispatch()
-    const navigate = useNavigate()
+  const [mensajeError, setMensajeError] = useState('')
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
 
-    const {
-        register,
-        handleSubmit,
-        formState: { errors, isValid, isSubmitting },
-    } = useForm({
-        resolver: joiResolver(loginSchema),
-        mode: 'onChange',
-        defaultValues: {
-            email: '',
-            password: '',
-        },
-    })
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isValid, isSubmitting },
+  } = useForm({
+    resolver: joiResolver(esquemaLogin),
+    mode: 'onChange',
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  })
 
-    const onSubmit = async (datos) => {
-        setMensajeError('')
+  const onSubmit = async (datos) => {
+    setMensajeError('')
 
-        try {
-            const respuesta = await api.post('/auth/login', datos)
+    try {
+      const respuesta = await api.post('/auth/login', datos)
 
-            dispatch(
-                guardarSesion({
-                    token: respuesta.data.token,
-                    usuario: respuesta.data.usuario,
-                }),
-            )
-            navigate('/dashboard', { replace: true })
-        } catch (error) {
-            setMensajeError(
-                error.response?.data?.message ||
-                'No se pudo iniciar sesión. Intentá nuevamente.',
-            )
-        }
+      dispatch(
+        guardarSesion({
+          token: respuesta.data.token,
+          usuario: respuesta.data.usuario,
+        }),
+      )
+      navigate('/dashboard', { replace: true })
+    } catch (error) {
+      setMensajeError(
+        error.response?.data?.message ||
+          'No se pudo iniciar sesión. Intentá nuevamente.',
+      )
     }
+  }
 
-    return (
-        <main className="acceso">
-            <Link to="/" className="acceso__marca">Mente Criminal</Link>
+  return (
+    <AuthLayout
+      etiqueta="Identificación de agente"
+      titulo="Iniciar sesión"
+    >
+      <form className="auth__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        {mensajeError && (
+          <p className="auth__error" role="alert">
+            {mensajeError}
+          </p>
+        )}
 
-            <section className="ficha">
-                <h1>Entrar</h1>
-                <p className="ficha__bajada">Seguí con tus investigaciones.</p>
+        <div className="auth__campo">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            {...register('email')}
+          />
+          {errors.email && (
+            <p className="auth__campo-error">{errors.email.message}</p>
+          )}
+        </div>
 
-                <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                    <div className="campo">
-                        <label htmlFor="email">Correo electrónico</label>
-                        <input
-                            id="email"
-                            type="email"
-                            autoComplete="email"
-                            {...register('email')}
-                        />
-                        {errors.email && <p className="campo__error">{errors.email.message}</p>}
-                    </div>
+        <div className="auth__campo">
+          <label htmlFor="password">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            {...register('password')}
+          />
+          {errors.password && (
+            <p className="auth__campo-error">{errors.password.message}</p>
+          )}
+        </div>
 
-                    <div className="campo">
-                        <label htmlFor="password">Contraseña</label>
-                        <input
-                            id="password"
-                            type="password"
-                            autoComplete="current-password"
-                            {...register('password')}
-                        />
-                        {errors.password && <p className="campo__error">{errors.password.message}</p>}
-                    </div>
+        <button
+          type="submit"
+          className="btn auth__btn"
+          disabled={!isValid || isSubmitting}
+        >
+          {isSubmitting ? 'Ingresando...' : 'Entrar'}
+        </button>
+      </form>
 
-                    {mensajeError && <p className="alerta" role="alert">{mensajeError}</p>}
-
-                    <button type="submit" className="btn" disabled={!isValid || isSubmitting}>
-                        {isSubmitting ? 'Ingresando...' : 'Entrar'}
-                    </button>
-                </form>
-
-                <p className="ficha__pie">
-                    ¿Todavía no tenés cuenta? <Link to="/registro">Registrate</Link>
-                </p>
-            </section>
-        </main>
-    )
+      <p className="auth__pie">
+        ¿No tenés cuenta? <Link to="/registro">Crear cuenta gratis</Link>
+      </p>
+    </AuthLayout>
+  )
 }
 
 export default LoginPage
