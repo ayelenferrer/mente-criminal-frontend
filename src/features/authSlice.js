@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { tokenVigente } from '../utils/token.js'
 
 const leerUsuarioGuardado = () => {
   try {
@@ -8,14 +9,22 @@ const leerUsuarioGuardado = () => {
   }
 }
 
-const initialState = {
-  token: localStorage.getItem('token'),
-  usuario: leerUsuarioGuardado(),
+// Al abrir la app: si el token guardado ya venció, la sesión arranca vacía
+const cargarSesion = () => {
+  const token = localStorage.getItem('token')
+
+  if (!tokenVigente(token)) {
+    localStorage.removeItem('token')
+    localStorage.removeItem('usuario')
+    return { token: null, usuario: null }
+  }
+
+  return { token, usuario: leerUsuarioGuardado() }
 }
 
 const authSlice = createSlice({
   name: 'auth',
-  initialState,
+  initialState: cargarSesion(),
   reducers: {
     guardarSesion: (state, action) => {
       const { token, usuario } = action.payload
