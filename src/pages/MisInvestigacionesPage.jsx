@@ -3,6 +3,7 @@ import api from '../api/api.js'
 import FiltroEstados from '../components/dashboard/FiltroEstados.jsx'
 import TarjetaInvestigacion from '../components/dashboard/TarjetaInvestigacion.jsx'
 import Paginacion from '../components/dashboard/Paginacion.jsx'
+import Cargando from '../components/dashboard/Cargando.jsx'
 
 const POR_PAGINA = 3
 
@@ -80,6 +81,8 @@ const MisInvestigacionesPage = () => {
     }
   }
 
+  // Primera carga: todavía no hay ninguna ficha para mostrar
+  const cargaInicial = cargando && resultado.investigaciones.length === 0
   const sinResultados = !cargando && !errorCarga && resultado.investigaciones.length === 0
 
   return (
@@ -87,10 +90,12 @@ const MisInvestigacionesPage = () => {
       <header className="panel__encabezado">
         <p className="inicio__eyebrow">Archivo</p>
         <h1 className="panel__titulo">Mis investigaciones</h1>
-        <p className="panel__bajada">
-          {resultado.total} {resultado.total === 1 ? 'expediente' : 'expedientes'}
-          {estado ? ' con este estado.' : ' en total.'}
-        </p>
+        {!cargaInicial && (
+          <p className="panel__bajada">
+            {resultado.total} {resultado.total === 1 ? 'expediente' : 'expedientes'}
+            {estado ? ' con este estado.' : ' en total.'}
+          </p>
+        )}
       </header>
 
       <FiltroEstados estado={estado} onCambiar={cambiarEstado} />
@@ -101,9 +106,7 @@ const MisInvestigacionesPage = () => {
         </p>
       )}
 
-      {cargando && resultado.investigaciones.length === 0 && (
-        <p className="panel__estado">Buscando expedientes...</p>
-      )}
+      {cargaInicial && <Cargando texto="Buscando tus expedientes…" forma="fichas" />}
 
       {sinResultados && (
         <p className="panel__vacio">

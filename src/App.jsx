@@ -14,6 +14,7 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegistroPage from './pages/RegistroPage.jsx'
 import ResumenPage from './pages/ResumenPage.jsx'
 import MisInvestigacionesPage from './pages/MisInvestigacionesPage.jsx'
+import PlanPage from './pages/PlanPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 const App = () => {
@@ -36,6 +37,7 @@ const App = () => {
               <Route path="/dashboard" element={<LayoutDashboard />}>
                 <Route index element={<ResumenPage />} />
                 <Route path="investigaciones" element={<MisInvestigacionesPage />} />
+                <Route path="plan" element={<PlanPage />} />
               </Route>
             </Route>
 

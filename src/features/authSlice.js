@@ -39,8 +39,14 @@ const authSlice = createSlice({
       localStorage.removeItem('token')
       localStorage.removeItem('usuario')
     },
+    // Mezcla los datos nuevos con los que ya había (la API del plan no devuelve el rol)
+    actualizarUsuario: (state, action) => {
+      const usuario = { ...state.usuario, ...action.payload }
+      state.usuario = usuario
+      localStorage.setItem('usuario', JSON.stringify(usuario))
+    },
   },
 })
 
-export const { guardarSesion, cerrarSesion } = authSlice.actions
+export const { guardarSesion, cerrarSesion, actualizarUsuario } = authSlice.actions
 export default authSlice.reducer

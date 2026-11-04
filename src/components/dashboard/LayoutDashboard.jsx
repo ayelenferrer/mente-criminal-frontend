@@ -1,16 +1,31 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 import api from '../../api/api.js'
 import { cerrarSesion } from '../../features/authSlice.js'
 import { guardarInvestigaciones } from '../../features/investigacionesSlice.js'
 import { guardarCasos } from '../../features/casosSlice.js'
+import Cargando from './Cargando.jsx'
 
+// Cada sección define su pestaña del nav y cómo se ve mientras cargan los datos
 const SECCIONES = [
-  { ruta: '/dashboard', texto: 'Resumen', exacta: true },
-  { ruta: '/dashboard/investigaciones', texto: 'Investigaciones' },
+  {
+    ruta: '/dashboard',
+    texto: 'Resumen',
+    exacta: true,
+    carga: { texto: 'Revisando el archivo…', forma: 'resumen' },
+  },
+  {
+    ruta: '/dashboard/investigaciones',
+    texto: 'Investigaciones',
+    carga: { texto: 'Buscando tus expedientes…', forma: 'fichas' },
+  },
+  {
+    ruta: '/dashboard/plan',
+    texto: 'Plan',
+    carga: { texto: 'Consultando tu plan…', forma: 'tarjetas' },
+  },
 ]
-
 
 // Carga los datos del dashboard una sola vez y los comparte con todas las secciones
 const LayoutDashboard = () => {
@@ -18,7 +33,10 @@ const LayoutDashboard = () => {
   const [errorCarga, setErrorCarga] = useState('')
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const usuario = useSelector((state) => state.auth.usuario)
+
+  const seccionActual = SECCIONES.find((seccion) => seccion.ruta === pathname) ?? SECCIONES[0]
 
   useEffect(() => {
     const cargarDatos = async () => {
@@ -87,7 +105,9 @@ const LayoutDashboard = () => {
       </header>
 
       <main className="panel__contenido">
-        {cargando && <p className="panel__estado">Abriendo tus expedientes...</p>}
+        {cargando && (
+          <Cargando texto={seccionActual.carga.texto} forma={seccionActual.carga.forma} />
+        )}
         {errorCarga && (
           <p className="auth__error" role="alert">
             {errorCarga}

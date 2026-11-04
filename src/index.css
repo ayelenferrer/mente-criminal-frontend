@@ -1506,10 +1506,6 @@ html {
   animation: inicio-entrar 0.6s ease-out both;
 }
 
-.panel__estado {
-  font-family: var(--fuente-maquina);
-  color: var(--inicio-suave);
-}
 
 .panel__encabezado {
   margin: 0 0 2.5rem;
@@ -2093,4 +2089,270 @@ html {
 .panel__pagina:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* ---------- Plan ---------- */
+/* Grilla del plan: la tabla o la tarjeta principal ocupan más ancho */
+@media (min-width: 960px) {
+  .panel__grilla--plan {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+/* Tabla comparativa */
+.tabla-planes__contenedor {
+  overflow-x: auto;
+}
+
+.tabla-planes {
+  width: 100%;
+  min-width: 26rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-planes th,
+.tabla-planes td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--inicio-borde);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla-planes tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tabla-planes thead th {
+  padding-top: 0;
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--inicio-suave);
+}
+
+.tabla-planes tbody th {
+  font-weight: 500;
+  color: var(--texto);
+}
+
+.tabla-planes td {
+  color: var(--inicio-suave);
+}
+
+/* Columna del plan actual: franja ámbar suave de arriba a abajo */
+.tabla-planes .tabla-planes__actual {
+  background: rgba(242, 184, 75, 0.06);
+  box-shadow:
+    inset 1px 0 0 rgba(242, 184, 75, 0.25),
+    inset -1px 0 0 rgba(242, 184, 75, 0.25);
+}
+
+.tabla-planes thead .tabla-planes__actual {
+  color: var(--ambar);
+}
+
+.tabla-planes__etiqueta {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ambar);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #1d1505;
+  vertical-align: middle;
+}
+
+/* Donde premium da algo más que plus */
+.tabla-planes .tabla-planes__mejora {
+  font-weight: 600;
+  color: var(--ambar);
+}
+
+
+/* Tarjeta para pasar a premium */
+.panel__premium {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(242, 184, 75, 0.4);
+  background:
+    radial-gradient(28rem 16rem at 100% 0%, rgba(242, 184, 75, 0.14), transparent 70%),
+    rgba(16, 28, 38, 0.6);
+}
+
+/* Marca ámbar como en el resto de las tarjetas destacadas */
+.panel__premium::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 1.6rem;
+  width: 3rem;
+  height: 2px;
+  background: var(--ambar);
+}
+
+.panel__premium-insignia {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(242, 184, 75, 0.6);
+  border-radius: 999px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ambar);
+}
+
+.panel__beneficios {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel__beneficios li {
+  position: relative;
+  padding-left: 1.6rem;
+  line-height: 1.5;
+}
+
+/* Tilde dibujado con dos bordes */
+.panel__beneficios li::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: 0.2rem;
+  width: 0.4rem;
+  height: 0.75rem;
+  border-right: 2px solid var(--ambar);
+  border-bottom: 2px solid var(--ambar);
+  transform: rotate(45deg);
+}
+
+.panel__premium > .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+.panel__confirmar {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--ambar);
+  border-radius: 2px;
+  background: rgba(242, 184, 75, 0.1);
+}
+
+.panel__confirmar p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #f6dca6;
+}
+
+.panel__confirmar .btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Carga con esqueletos ---------- */
+.cargando {
+  display: grid;
+  gap: 1rem;
+}
+
+.cargando .panel__metricas {
+  margin: 0;
+}
+
+/* Texto con punto que titila, como el REC del expediente de la portada */
+.cargando__texto {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--fuente-maquina);
+  font-size: 0.95rem;
+  color: var(--inicio-suave);
+}
+
+.cargando__texto::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ambar);
+  box-shadow: 0 0 8px var(--ambar);
+  animation: inicio-parpadeo 1.2s step-end infinite;
+}
+
+/* Bloque base: mismo fondo y borde que las tarjetas reales */
+.esqueleto {
+  --esqueleto-barra: rgba(233, 240, 244, 0.07);
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--inicio-borde);
+  border-radius: 2px;
+}
+
+/* Brillo que recorre el bloque de izquierda a derecha */
+.esqueleto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(233, 240, 244, 0.06),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: esqueleto-brillo 1.4s ease-in-out infinite;
+}
+
+/* Cada forma dibuja sus "renglones" con fondos superpuestos */
+.esqueleto--metrica {
+  height: 6.75rem;
+  background:
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.4rem 1.4rem / 35% 2.2rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.4rem 4.4rem / 50% 0.7rem no-repeat,
+    rgba(16, 28, 38, 0.6);
+}
+
+.esqueleto--tarjeta {
+  height: 17rem;
+  background:
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.6rem 1.6rem / 45% 0.75rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.6rem 3.4rem / calc(100% - 3.2rem) 8.5rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.6rem 13rem / 80% 0.7rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.6rem 14.4rem / 55% 0.7rem no-repeat,
+    rgba(16, 28, 38, 0.6);
+}
+
+.esqueleto--ficha {
+  height: 22rem;
+  background:
+    linear-gradient(rgba(233, 240, 244, 0.04), rgba(233, 240, 244, 0.04)) 0 0 / 100% 9rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.25rem 10.4rem / 35% 0.6rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.25rem 11.6rem / 70% 1.3rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.25rem 13.6rem / 50% 0.65rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.25rem 15.4rem / calc(100% - 2.5rem) 2.6rem no-repeat,
+    linear-gradient(var(--esqueleto-barra), var(--esqueleto-barra)) 1.25rem 19rem / 85% 0.65rem no-repeat,
+    rgba(16, 28, 38, 0.6);
+}
+
+@keyframes esqueleto-brillo {
+  to {
+    transform: translateX(100%);
+  }
 }
