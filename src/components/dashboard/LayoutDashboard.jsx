@@ -27,6 +27,13 @@ const SECCIONES = [
   },
 ]
 
+// Solo aparece en el nav si el usuario tiene rol admin
+const SECCION_ADMIN = {
+  ruta: '/dashboard/admin',
+  texto: 'Administración',
+  carga: { texto: 'Abriendo el archivo de casos…', forma: 'tarjetas' },
+}
+
 // Carga los datos del dashboard una sola vez y los comparte con todas las secciones
 const LayoutDashboard = () => {
   const [cargando, setCargando] = useState(true)
@@ -36,7 +43,13 @@ const LayoutDashboard = () => {
   const { pathname } = useLocation()
   const usuario = useSelector((state) => state.auth.usuario)
 
-  const seccionActual = SECCIONES.find((seccion) => seccion.ruta === pathname) ?? SECCIONES[0]
+  const secciones = usuario?.rol === 'admin' ? [...SECCIONES, SECCION_ADMIN] : SECCIONES
+
+  // También reconoce las subrutas: /investigaciones/:id usa la carga de Investigaciones
+  const seccionActual =
+    secciones.find((seccion) =>
+      seccion.exacta ? pathname === seccion.ruta : pathname.startsWith(seccion.ruta),
+    ) ?? SECCIONES[0]
 
   useEffect(() => {
     const cargarDatos = async () => {
@@ -75,7 +88,7 @@ const LayoutDashboard = () => {
           </Link>
 
           <nav className="panel__nav" aria-label="Secciones del panel">
-            {SECCIONES.map((seccion) => (
+            {secciones.map((seccion) => (
               <NavLink
                 key={seccion.ruta}
                 to={seccion.ruta}

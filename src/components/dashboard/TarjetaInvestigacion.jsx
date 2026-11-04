@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 import { useForm } from 'react-hook-form'
 import { joiResolver } from '@hookform/resolvers/joi'
@@ -193,6 +194,9 @@ const TarjetaInvestigacion = ({ investigacion, onEditada, onEliminada }) => {
 
         {modo === 'ver' && (
           <div className="ficha__acciones ficha__acciones--pie">
+            <Link to={`/dashboard/investigaciones/${investigacion._id}`} className="btn ficha__btn">
+              {investigacion.estado === 'en_curso' ? 'Investigar' : 'Ver resultado'}
+            </Link>
             <button type="button" className="ficha__btn-texto" onClick={() => setModo('editar')}>
               Editar notas
             </button>
