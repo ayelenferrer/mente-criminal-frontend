@@ -11,6 +11,8 @@ const SECCIONES = [
   { ruta: '/dashboard/investigaciones', texto: 'Investigaciones' },
 ]
 
+const SECCION_ADMIN = { ruta: '/dashboard/admin', texto: 'Administración' }
+
 
 // Carga los datos del dashboard una sola vez y los comparte con todas las secciones
 const LayoutDashboard = () => {
@@ -19,6 +21,7 @@ const LayoutDashboard = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const usuario = useSelector((state) => state.auth.usuario)
+  const secciones = usuario?.rol === 'admin' ? [...SECCIONES, SECCION_ADMIN] : SECCIONES
 
   useEffect(() => {
     const cargarDatos = async () => {
@@ -57,7 +60,7 @@ const LayoutDashboard = () => {
           </Link>
 
           <nav className="panel__nav" aria-label="Secciones del panel">
-            {SECCIONES.map((seccion) => (
+            {secciones.map((seccion) => (
               <NavLink
                 key={seccion.ruta}
                 to={seccion.ruta}
