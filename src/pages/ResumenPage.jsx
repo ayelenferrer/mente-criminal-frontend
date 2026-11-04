@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router'
 import { useSelector } from 'react-redux'
 import TarjetaMetrica from '../components/dashboard/TarjetaMetrica.jsx'
 import UsoPlan from '../components/dashboard/UsoPlan.jsx'
@@ -7,6 +8,11 @@ import AltaInvestigacion from '../components/dashboard/AltaInvestigacion.jsx'
 const ResumenPage = () => {
   const usuario = useSelector((state) => state.auth.usuario)
   const investigaciones = useSelector((state) => state.investigaciones.items)
+
+  // El admin no juega: su inicio es el panel de casos
+  if (usuario?.rol === 'admin') {
+    return <Navigate to="/dashboard/admin/casos" replace />
+  }
 
   const enCurso = investigaciones.filter((i) => i.estado === 'en_curso').length
   const resueltas = investigaciones.length - enCurso

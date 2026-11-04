@@ -2888,3 +2888,620 @@ html {
   width: auto;
   accent-color: var(--rojo);
 }
+
+/* ---------- Subir imagen (caso y sospechosos) ---------- */
+.subir-imagen {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Foto de sospechoso: la foto a la izquierda y los controles al lado */
+.subir-imagen--retrato {
+  grid-template-columns: 7.5rem 1fr;
+  align-items: start;
+}
+
+.subir-imagen__vista {
+  position: relative;
+  aspect-ratio: 21 / 8;
+  overflow: hidden;
+  border: 1px solid var(--inicio-borde);
+  border-radius: 2px;
+  background-color: #0b141b;
+  background-position: center;
+  background-size: cover;
+}
+
+.subir-imagen--retrato .subir-imagen__vista {
+  aspect-ratio: 3 / 4;
+}
+
+/* Sin imagen: recuadro rayado con el texto en el medio */
+.subir-imagen__vista--vacia {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-style: dashed;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(233, 240, 244, 0.03) 0 10px,
+    transparent 10px 20px
+  );
+  text-align: center;
+  font-size: 0.85rem;
+  color: #7f95a4;
+}
+
+/* Sospechoso sin foto: silueta, como en las fichas policiales */
+.subir-imagen--retrato .subir-imagen__vista--vacia {
+  background-image:
+    radial-gradient(circle at 50% 36%, rgba(233, 240, 244, 0.14) 0 17%, transparent 18%),
+    radial-gradient(ellipse 44% 32% at 50% 100%, rgba(233, 240, 244, 0.14) 0 99%, transparent 100%);
+}
+
+.subir-imagen--retrato .subir-imagen__vista--vacia span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.subir-imagen__aviso {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ambar);
+  font-family: var(--fuente-titulo);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1d1505;
+}
+
+.subir-imagen__controles {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+/* Botón chico del panel admin (también dentro de formularios) */
+.inicio .admin__btn {
+  width: auto;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Panel admin: botones y editor ---------- */
+/* Botón secundario: borde fino, se ilumina en ámbar al pasar el mouse */
+.admin__accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(233, 240, 244, 0.2);
+  border-radius: 2px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--texto);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.admin__accion:hover:not(:disabled) {
+  border-color: var(--ambar);
+  color: var(--ambar);
+}
+
+.admin__accion--peligro:hover:not(:disabled) {
+  border-color: var(--rojo);
+  color: #e8806f;
+}
+
+.admin__accion:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin__accion:focus-visible {
+  outline: 2px solid var(--celeste);
+  outline-offset: 2px;
+}
+
+/* "Agregar sospechoso / evidencia / pista": fila punteada a todo el ancho con un + */
+.admin__grupo > .admin__accion {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-style: dashed;
+  color: var(--inicio-suave);
+}
+
+.admin__grupo > .admin__accion::before {
+  content: '+';
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--ambar);
+}
+
+.admin__grupo > .admin__accion:hover {
+  background: rgba(242, 184, 75, 0.05);
+}
+
+/* Encabezado de Casos: título a la izquierda, "Nuevo caso" a la derecha */
+.admin__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.admin__vacio {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.admin__vacio p {
+  margin: 0;
+}
+
+/* Confirmación y errores ocupan toda la fila, debajo de los datos */
+.admin__confirmar {
+  grid-column: 1 / -1;
+}
+
+/* Editor del caso: formulario + barra lateral */
+.admin__volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--inicio-suave);
+  transition: color 0.2s;
+}
+
+.admin__volver:hover {
+  color: var(--ambar);
+}
+
+.admin__editor {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.admin__formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin__lateral {
+  display: grid;
+  gap: 1rem;
+}
+
+/* En pantallas anchas, la barra lateral acompaña al bajar */
+@media (min-width: 1024px) {
+  .admin__editor {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 1.5rem;
+  }
+
+  .admin__lateral {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.admin__estado-caso .btn,
+.admin__estado-caso .admin__accion {
+  width: 100%;
+}
+
+.admin__ayuda {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #7f95a4;
+}
+
+/* Categoría y dificultad lado a lado */
+.admin__campos-dobles {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .admin__campos-dobles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Sospechoso: foto y controles arriba, datos abajo */
+.admin__sospechoso {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin__sospechoso-datos {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ---------- Nuevo caso ---------- */
+/* Pasos a la izquierda y el formulario a la derecha */
+.nuevo {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .nuevo {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem;
+  }
+}
+
+/* Reutiliza los pasos del login, pero visibles siempre */
+.auth__pasos.nuevo__pasos {
+  display: grid;
+  max-width: none;
+  margin: 0;
+}
+
+.nuevo__grupo {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nuevo__grupo legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+  font-family: var(--fuente-titulo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--inicio-suave);
+}
+
+/* Dificultad: tres botones en fila, se elige uno */
+.nuevo__dificultades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.nuevo__dificultad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid rgba(233, 240, 244, 0.16);
+  border-radius: 2px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--inicio-suave);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.nuevo__dificultad:hover {
+  color: var(--texto);
+  border-color: rgba(233, 240, 244, 0.35);
+}
+
+/* El radio queda invisible pero accesible: se elige tocando el botón entero */
+.nuevo__dificultad input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nuevo__dificultad:has(input:checked) {
+  background: var(--ambar);
+  border-color: var(--ambar);
+  color: #1d1505;
+}
+
+.nuevo__dificultad:has(input:focus-visible) {
+  outline: 2px solid var(--celeste);
+  outline-offset: 2px;
+}
+
+/* Ideas de tema */
+.nuevo__ideas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.nuevo__ideas-titulo {
+  margin-right: 0.2rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7f95a4;
+}
+
+.panel__chip.nuevo__idea {
+  padding: 0.35rem 0.75rem;
+  font-family: var(--fuente-texto);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Espera y resultado */
+.nuevo__espera .esqueleto {
+  height: 12rem;
+}
+
+.nuevo__titulo {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Introducción recortada a 4 líneas */
+.nuevo__intro {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+/* ---------- Categorías ---------- */
+/* Lista a la izquierda y el formulario para crear a la derecha */
+.categorias {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .categorias {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .categorias__nueva {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.categorias__contador {
+  justify-self: start;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--inicio-borde);
+  border-radius: 999px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--inicio-suave);
+}
+
+/* Aviso que se va solo: aparece y se desvanece al final */
+.panel__aviso-temporal {
+  animation: aviso-temporal 4s ease-in-out both;
+}
+
+@keyframes aviso-temporal {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  8%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Fichas de sospechosos (jugador) ---------- */
+.panel__volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--inicio-suave);
+  transition: color 0.2s;
+}
+
+.panel__volver:hover {
+  color: var(--ambar);
+}
+
+/* Cada sospechoso: foto carnet a la izquierda y sus datos al lado */
+.inv__sospechosos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inv__sospechoso {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem;
+  background: rgba(6, 12, 17, 0.35);
+  border: 1px solid var(--inicio-borde);
+  border-radius: 2px;
+}
+
+.inv__sospechoso-datos {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.inv__sospechoso-datos h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.inv__sospechoso-datos p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--inicio-suave);
+}
+
+.inv__sospechoso-datos .inv__tipo {
+  font-family: var(--fuente-maquina);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #7f95a4;
+}
+
+/* Foto carnet con borde de foto impresa */
+.inv__foto {
+  aspect-ratio: 3 / 4;
+  border: 4px solid #e9e2cf;
+  border-radius: 1px;
+  background-color: #0b141b;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Sin foto: la misma silueta que ve el admin */
+.inv__foto--vacia {
+  border-color: rgba(233, 240, 244, 0.12);
+  background-image:
+    radial-gradient(circle at 50% 36%, rgba(233, 240, 244, 0.14) 0 17%, transparent 18%),
+    radial-gradient(ellipse 44% 32% at 50% 100%, rgba(233, 240, 244, 0.14) 0 99%, transparent 100%);
+}
+
+.inv__foto--chica {
+  width: 2.75rem;
+  flex: none;
+  border-width: 2px;
+}
+
+/* Veredicto: los sospechosos se eligen por su foto */
+.inv__acusados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.5rem;
+}
+
+.inv__opcion--sospechoso {
+  align-items: center;
+}
+
+.inv__opcion--sospechoso input {
+  margin-top: 0;
+}
+
+.inv__acusado {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---------- Catálogo de casos (jugador) ---------- */
+/* Sello de dificultad sobre la imagen: verde, ámbar o rojo según el nivel */
+.catalogo__dificultad--facil {
+  color: var(--verde);
+}
+
+.catalogo__dificultad--medio {
+  color: var(--ambar);
+}
+
+.catalogo__dificultad--dificil {
+  color: #e8806f;
+}
+
+/* Sin número de expediente arriba, el título no necesita subir */
+.ficha__titulo.catalogo__titulo {
+  margin-top: 0;
+}
+
+/* Introducción recortada a 3 líneas: lo justo para enganchar */
+.catalogo__intro {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--inicio-suave);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* Estado de tu investigación, al lado del botón Continuar o Ver resultado */
+.catalogo__estado {
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.catalogo__aviso {
+  margin-bottom: 1.5rem;
+}
+
+.catalogo__aviso a,
+.panel__enlace {
+  font-weight: 600;
+  text-underline-offset: 3px;
+  color: var(--ambar);
+}
+
+/* Insignia del admin en el nav: celeste, para distinguirla de los planes */
+.panel__insignia--admin {
+  color: var(--celeste);
+}

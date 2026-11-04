@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import api from '../api/api.js'
 import FiltroEstados from '../components/dashboard/FiltroEstados.jsx'
 import TarjetaInvestigacion from '../components/dashboard/TarjetaInvestigacion.jsx'
@@ -87,15 +88,20 @@ const MisInvestigacionesPage = () => {
 
   return (
     <>
-      <header className="panel__encabezado">
-        <p className="inicio__eyebrow">Archivo</p>
-        <h1 className="panel__titulo">Mis investigaciones</h1>
-        {!cargaInicial && (
-          <p className="panel__bajada">
-            {resultado.total} {resultado.total === 1 ? 'expediente' : 'expedientes'}
-            {estado ? ' con este estado.' : ' en total.'}
-          </p>
-        )}
+      <header className="panel__encabezado admin__encabezado">
+        <div>
+          <p className="inicio__eyebrow">Archivo</p>
+          <h1 className="panel__titulo">Mis investigaciones</h1>
+          {!cargaInicial && (
+            <p className="panel__bajada">
+              {resultado.total} {resultado.total === 1 ? 'expediente' : 'expedientes'}
+              {estado ? ' con este estado.' : ' en total.'}
+            </p>
+          )}
+        </div>
+        <Link to="/dashboard/casos" className="btn">
+          Nueva investigación
+        </Link>
       </header>
 
       <FiltroEstados estado={estado} onCambiar={cambiarEstado} />
@@ -108,13 +114,17 @@ const MisInvestigacionesPage = () => {
 
       {cargaInicial && <Cargando texto="Buscando tus expedientes…" forma="fichas" />}
 
-      {sinResultados && (
-        <p className="panel__vacio">
-          {estado
-            ? 'No hay investigaciones con este estado.'
-            : 'Todavía no abriste ningún expediente. Iniciá uno desde el Resumen.'}
-        </p>
-      )}
+      {sinResultados &&
+        (estado ? (
+          <p className="panel__vacio">No hay investigaciones con este estado.</p>
+        ) : (
+          <div className="panel__vacio admin__vacio">
+            <p>Todavía no abriste ningún expediente.</p>
+            <Link to="/dashboard/casos" className="btn">
+              Elegir un caso
+            </Link>
+          </div>
+        ))}
 
       <ul
         className={`panel__fichas${cargando ? ' panel__fichas--cargando' : ''}`}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 import { useForm } from 'react-hook-form'
 import { joiResolver } from '@hookform/resolvers/joi'
@@ -9,8 +10,8 @@ import { LIMITE_PLUS } from '../../utils/constantes.js'
 
 const AltaInvestigacion = () => {
   const [mensajeError, setMensajeError] = useState('')
-  const [mensajeExito, setMensajeExito] = useState('')
   const dispatch = useDispatch()
+  const navigate = useNavigate()
   const plan = useSelector((state) => state.auth.usuario?.plan)
   const usadas = useSelector((state) => state.investigaciones.usadas)
   const casos = useSelector((state) => state.casos.items)
@@ -18,7 +19,6 @@ const AltaInvestigacion = () => {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors, isValid, isSubmitting },
   } = useForm({
     resolver: joiResolver(esquemaAlta),
@@ -32,19 +32,16 @@ const AltaInvestigacion = () => {
 
   const onSubmit = async (datos) => {
     setMensajeError('')
-    setMensajeExito('')
 
     try {
-      await api.post('/investigaciones', datos)
+      const respuesta = await api.post('/investigaciones', datos)
 
       // Volvemos a pedir la lista para que todo el dashboard se actualice
-      const respuesta = await api.get('/investigaciones', {
-        params: { limit: 50 },
-      })
-      dispatch(guardarInvestigaciones(respuesta.data))
+      const lista = await api.get('/investigaciones', { params: { limit: 50 } })
+      dispatch(guardarInvestigaciones(lista.data))
 
-      reset()
-      setMensajeExito('Investigación iniciada. ¡Suerte, detective!')
+      // Y vamos directo a jugar el caso
+      navigate(`/dashboard/investigaciones/${respuesta.data.investigacionGuardada._id}`)
     } catch (error) {
       setMensajeError(
         error.response?.data?.message ||
@@ -58,9 +55,12 @@ const AltaInvestigacion = () => {
       <section className="panel__tarjeta">
         <h2 className="panel__tarjeta-titulo">Nueva investigación</h2>
         <p className="panel__texto">
-          No podés iniciar más investigaciones con tu plan actual. Pasate a
-          premium para seguir investigando.
+          Usaste las {LIMITE_PLUS} investigaciones de tu plan. Pasate a premium para seguir
+          investigando.
         </p>
+        <Link to="/dashboard/plan" className="btn admin__btn">
+          Ver planes
+        </Link>
       </section>
     )
   }
@@ -78,7 +78,11 @@ const AltaInvestigacion = () => {
     <section className="panel__tarjeta">
       <h2 className="panel__tarjeta-titulo">Nueva investigación</h2>
       <p className="panel__texto">
-        Elegí un caso publicado y abrí un expediente nuevo.
+        Elegí un caso y empezá a investigar, o{' '}
+        <Link to="/dashboard/casos" className="panel__enlace">
+          mirá todos los casos
+        </Link>
+        .
       </p>
 
       <form className="panel__form" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -100,14 +104,9 @@ const AltaInvestigacion = () => {
             {mensajeError}
           </p>
         )}
-        {mensajeExito && (
-          <p className="panel__exito" role="status">
-            {mensajeExito}
-          </p>
-        )}
 
         <button type="submit" className="btn" disabled={!isValid || isSubmitting}>
-          {isSubmitting ? 'Iniciando...' : 'Iniciar investigación'}
+          {isSubmitting ? 'Abriendo el expediente...' : 'Empezar a investigar'}
         </button>
       </form>
     </section>

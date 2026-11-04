@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { joiResolver } from '@hookform/resolvers/joi'
 import api from '../../api/api.js'
 import {
@@ -32,7 +32,7 @@ const TarjetaInvestigacion = ({ investigacion, onEditada, onEliminada }) => {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     formState: { errors, isValid, isDirty, isSubmitting },
   } = useForm({
     resolver: joiResolver(esquemaNotas),
@@ -42,7 +42,9 @@ const TarjetaInvestigacion = ({ investigacion, onEditada, onEliminada }) => {
     },
   })
 
-  const largoNotas = watch('notas')?.length ?? 0
+  // Se actualiza mientras se escribe, para el contador de caracteres
+  const notas = useWatch({ control, name: 'notas' })
+  const largoNotas = notas?.length ?? 0
 
   const cancelar = () => {
     reset({ notas: investigacion.notas })

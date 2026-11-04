@@ -5,10 +5,11 @@ import api from '../../api/api.js'
 import { cerrarSesion } from '../../features/authSlice.js'
 import { guardarInvestigaciones } from '../../features/investigacionesSlice.js'
 import { guardarCasos } from '../../features/casosSlice.js'
+import { guardarCategorias } from '../../features/categoriasSlice.js'
 import Cargando from './Cargando.jsx'
 
 // Cada sección define su pestaña del nav y cómo se ve mientras cargan los datos
-const SECCIONES = [
+const SECCIONES_JUGADOR = [
   {
     ruta: '/dashboard',
     texto: 'Resumen',
@@ -16,8 +17,13 @@ const SECCIONES = [
     carga: { texto: 'Revisando el archivo…', forma: 'resumen' },
   },
   {
+    ruta: '/dashboard/casos',
+    texto: 'Casos',
+    carga: { texto: 'Buscando casos abiertos…', forma: 'fichas' },
+  },
+  {
     ruta: '/dashboard/investigaciones',
-    texto: 'Investigaciones',
+    texto: 'Mis investigaciones',
     carga: { texto: 'Buscando tus expedientes…', forma: 'fichas' },
   },
   {
@@ -27,12 +33,38 @@ const SECCIONES = [
   },
 ]
 
-// Solo aparece en el nav si el usuario tiene rol admin
-const SECCION_ADMIN = {
-  ruta: '/dashboard/admin',
-  texto: 'Administración',
-  carga: { texto: 'Abriendo el archivo de casos…', forma: 'tarjetas' },
-}
+// El admin arma los casos del juego: tiene su propio panel
+const SECCIONES_ADMIN = [
+  {
+    ruta: '/dashboard/admin/casos',
+    texto: 'Casos',
+    carga: { texto: 'Abriendo el archivo de casos…', forma: 'tarjetas' },
+  },
+  {
+    ruta: '/dashboard/admin/nuevo',
+    texto: 'Nuevo caso',
+    carga: { texto: 'Preparando la mesa de trabajo…', forma: 'tarjetas' },
+  },
+  {
+    ruta: '/dashboard/admin/categorias',
+    texto: 'Categorías',
+    carga: { texto: 'Ordenando las categorías…', forma: 'tarjetas' },
+  },
+]
+
+// El jugador necesita sus investigaciones y los casos publicados;
+// el admin, todos los casos (también los borradores) y las categorías
+const cargarDatosJugador = () =>
+  Promise.all([
+    api.get('/investigaciones', { params: { limit: 50 } }),
+    api.get('/casos', { params: { limit: 50 } }),
+  ])
+
+const cargarDatosAdmin = () =>
+  Promise.all([
+    api.get('/casos', { params: { limit: 50 } }),
+    api.get('/categorias', { params: { limit: 50 } }),
+  ])
 
 // Carga los datos del dashboard una sola vez y los comparte con todas las secciones
 const LayoutDashboard = () => {
@@ -43,28 +75,30 @@ const LayoutDashboard = () => {
   const { pathname } = useLocation()
   const usuario = useSelector((state) => state.auth.usuario)
 
-  const secciones = usuario?.rol === 'admin' ? [...SECCIONES, SECCION_ADMIN] : SECCIONES
+  const esAdmin = usuario?.rol === 'admin'
+  const secciones = esAdmin ? SECCIONES_ADMIN : SECCIONES_JUGADOR
 
-  // También reconoce las subrutas: /investigaciones/:id usa la carga de Investigaciones
+  // También reconoce las subrutas: /investigaciones/:id usa la carga de Mis investigaciones
   const seccionActual =
     secciones.find((seccion) =>
       seccion.exacta ? pathname === seccion.ruta : pathname.startsWith(seccion.ruta),
-    ) ?? SECCIONES[0]
+    ) ?? secciones[0]
 
   useEffect(() => {
     const cargarDatos = async () => {
       try {
-        const [respuestaInvestigaciones, respuestaCasos] = await Promise.all([
-          api.get('/investigaciones', { params: { limit: 50 } }),
-          api.get('/casos', { params: { limit: 50 } }),
-        ])
-
-        dispatch(guardarInvestigaciones(respuestaInvestigaciones.data))
-        dispatch(guardarCasos(respuestaCasos.data.casos))
+        if (esAdmin) {
+          const [respuestaCasos, respuestaCategorias] = await cargarDatosAdmin()
+          dispatch(guardarCasos(respuestaCasos.data.casos))
+          dispatch(guardarCategorias(respuestaCategorias.data.categorias))
+        } else {
+          const [respuestaInvestigaciones, respuestaCasos] = await cargarDatosJugador()
+          dispatch(guardarInvestigaciones(respuestaInvestigaciones.data))
+          dispatch(guardarCasos(respuestaCasos.data.casos))
+        }
       } catch (error) {
         setErrorCarga(
-          error.response?.data?.message ||
-            'No se pudieron cargar tus investigaciones.',
+          error.response?.data?.message || 'No se pudieron cargar los datos del panel.',
         )
       } finally {
         setCargando(false)
@@ -72,7 +106,7 @@ const LayoutDashboard = () => {
     }
 
     cargarDatos()
-  }, [dispatch])
+  }, [dispatch, esAdmin])
 
   const handleCerrarSesion = () => {
     dispatch(cerrarSesion())
@@ -106,9 +140,13 @@ const LayoutDashboard = () => {
             </span>
             <div className="panel__usuario-datos">
               <span className="panel__usuario-nombre">{usuario?.nombre}</span>
-              <span className={`panel__insignia panel__insignia--${usuario?.plan}`}>
-                Plan {usuario?.plan}
-              </span>
+              {esAdmin ? (
+                <span className="panel__insignia panel__insignia--admin">Administrador</span>
+              ) : (
+                <span className={`panel__insignia panel__insignia--${usuario?.plan}`}>
+                  Plan {usuario?.plan}
+                </span>
+              )}
             </div>
             <button type="button" className="panel__salir" onClick={handleCerrarSesion}>
               Cerrar sesión

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
 import { Provider } from 'react-redux'
 import { store } from './store/store.js'
 
@@ -15,11 +15,14 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegistroPage from './pages/RegistroPage.jsx'
 import ConfirmarCuentaPage from './pages/ConfirmarCuentaPage.jsx'
 import ResumenPage from './pages/ResumenPage.jsx'
+import CasosDisponiblesPage from './pages/CasosDisponiblesPage.jsx'
 import MisInvestigacionesPage from './pages/MisInvestigacionesPage.jsx'
 import InvestigacionPage from './pages/InvestigacionPage.jsx'
 import PlanPage from './pages/PlanPage.jsx'
 import AdminPage from './pages/AdminPage.jsx'
 import CasoAdminPage from './pages/CasoAdminPage.jsx'
+import NuevoCasoPage from './pages/NuevoCasoPage.jsx'
+import CategoriasPage from './pages/CategoriasPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 const App = () => {
@@ -41,15 +44,20 @@ const App = () => {
             {/* Rutas privadas: sin sesión, llevan al login */}
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<LayoutDashboard />}>
+                {/* Jugador */}
                 <Route index element={<ResumenPage />} />
+                <Route path="casos" element={<CasosDisponiblesPage />} />
                 <Route path="investigaciones" element={<MisInvestigacionesPage />} />
                 <Route path="investigaciones/:id" element={<InvestigacionPage />} />
                 <Route path="plan" element={<PlanPage />} />
 
-                {/* Solo admin: el resto vuelve al dashboard */}
+                {/* Admin: el resto vuelve al dashboard */}
                 <Route element={<AdminRoute />}>
-                  <Route path="admin" element={<AdminPage />} />
+                  <Route path="admin" element={<Navigate to="/dashboard/admin/casos" replace />} />
+                  <Route path="admin/casos" element={<AdminPage />} />
                   <Route path="admin/casos/:id" element={<CasoAdminPage />} />
+                  <Route path="admin/nuevo" element={<NuevoCasoPage />} />
+                  <Route path="admin/categorias" element={<CategoriasPage />} />
                 </Route>
               </Route>
             </Route>
