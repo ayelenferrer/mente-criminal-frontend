@@ -12,6 +12,7 @@ import ResumenPage from './pages/ResumenPage.jsx'
 import MisInvestigacionesPage from './pages/MisInvestigacionesPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ConfirmarCuentaPage from './pages/ConfirmarCuentaPage.jsx'
+import InvestigacionPage from './pages/InvestigacionPage.jsx'
 
 const App = () => {
   return (
@@ -30,6 +31,7 @@ const App = () => {
               <Route path="/dashboard" element={<LayoutDashboard />}>
                 <Route index element={<ResumenPage />} />
                 <Route path="investigaciones" element={<MisInvestigacionesPage />} />
+                <Route path="investigaciones/:id" element={<InvestigacionPage />} />
               </Route>
             </Route>
 
