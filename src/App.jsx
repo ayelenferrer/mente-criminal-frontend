@@ -1,29 +1,30 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
-import { Provider } from 'react-redux'
-import { store } from './store/store.js'
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { Provider } from "react-redux";
+import { store } from "./store/store.js";
 
 // Layout y protección de rutas
-import Contenedor from './components/Contenedor.jsx'
-import ProtectedRoute from './components/ProtectedRoute.jsx'
-import PublicRoute from './components/PublicRoute.jsx'
-import AdminRoute from './components/AdminRoute.jsx'
-import LayoutDashboard from './components/dashboard/LayoutDashboard.jsx'
+import Contenedor from "./components/Contenedor.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import PublicRoute from "./components/PublicRoute.jsx";
+import AdminRoute from "./components/AdminRoute.jsx";
+import LayoutDashboard from "./components/dashboard/LayoutDashboard.jsx";
 
 // Páginas
-import HomePage from './pages/InicioPage.jsx'
-import LoginPage from './pages/LoginPage.jsx'
-import RegistroPage from './pages/RegistroPage.jsx'
-import ConfirmarCuentaPage from './pages/ConfirmarCuentaPage.jsx'
-import ResumenPage from './pages/ResumenPage.jsx'
-import CasosDisponiblesPage from './pages/CasosDisponiblesPage.jsx'
-import MisInvestigacionesPage from './pages/MisInvestigacionesPage.jsx'
-import InvestigacionPage from './pages/InvestigacionPage.jsx'
-import PlanPage from './pages/PlanPage.jsx'
-import AdminPage from './pages/AdminPage.jsx'
-import CasoAdminPage from './pages/CasoAdminPage.jsx'
-import NuevoCasoPage from './pages/NuevoCasoPage.jsx'
-import CategoriasPage from './pages/CategoriasPage.jsx'
-import NotFoundPage from './pages/NotFoundPage.jsx'
+import HomePage from "./pages/InicioPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegistroPage from "./pages/RegistroPage.jsx";
+import ConfirmarCuentaPage from "./pages/ConfirmarCuentaPage.jsx";
+import ResumenPage from "./pages/ResumenPage.jsx";
+import CasosDisponiblesPage from "./pages/CasosDisponiblesPage.jsx";
+import MisInvestigacionesPage from "./pages/MisInvestigacionesPage.jsx";
+import InvestigacionPage from "./pages/InvestigacionPage.jsx";
+import PlanPage from "./pages/PlanPage.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
+import CasoAdminPage from "./pages/CasoAdminPage.jsx";
+import NuevoCasoPage from "./pages/NuevoCasoPage.jsx";
+import CategoriasPage from "./pages/CategoriasPage.jsx";
+import UsuariosPage from "./pages/UsuariosPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 const App = () => {
   return (
@@ -47,17 +48,27 @@ const App = () => {
                 {/* Jugador */}
                 <Route index element={<ResumenPage />} />
                 <Route path="casos" element={<CasosDisponiblesPage />} />
-                <Route path="investigaciones" element={<MisInvestigacionesPage />} />
-                <Route path="investigaciones/:id" element={<InvestigacionPage />} />
+                <Route
+                  path="investigaciones"
+                  element={<MisInvestigacionesPage />}
+                />
+                <Route
+                  path="investigaciones/:id"
+                  element={<InvestigacionPage />}
+                />
                 <Route path="plan" element={<PlanPage />} />
 
                 {/* Admin: el resto vuelve al dashboard */}
                 <Route element={<AdminRoute />}>
-                  <Route path="admin" element={<Navigate to="/dashboard/admin/casos" replace />} />
+                  <Route
+                    path="admin"
+                    element={<Navigate to="/dashboard/admin/casos" replace />}
+                  />
                   <Route path="admin/casos" element={<AdminPage />} />
                   <Route path="admin/casos/:id" element={<CasoAdminPage />} />
                   <Route path="admin/nuevo" element={<NuevoCasoPage />} />
                   <Route path="admin/categorias" element={<CategoriasPage />} />
+                  <Route path="admin/usuarios" element={<UsuariosPage />} />
                 </Route>
               </Route>
             </Route>
@@ -68,7 +79,7 @@ const App = () => {
         </Routes>
       </BrowserRouter>
     </Provider>
-  )
-}
+  );
+};
 
-export default App
+export default App;

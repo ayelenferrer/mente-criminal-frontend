@@ -48,11 +48,6 @@ a {
   color: var(--celeste);
 }
 
-.pagina {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
 
 .btn {
   background: var(--ambar);
@@ -81,25 +76,6 @@ a {
   outline-offset: 2px;
 }
 
-.papel {
-  background: var(--papel);
-  color: var(--tinta);
-  font-family: var(--fuente-maquina);
-  padding: 1.5rem;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
-  transform: rotate(-0.6deg);
-}
-
-.sello {
-  display: inline-block;
-  border: 3px double var(--rojo);
-  color: var(--rojo);
-  padding: 0.1rem 0.7rem;
-  font-family: var(--fuente-maquina);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transform: rotate(-5deg);
-}
 
 /* ---------- Acceso (login y registro) ---------- */
 /* Comparte fondo, barra y botones con .inicio */
@@ -2677,10 +2653,6 @@ html {
 }
 
 /* ---------- Administración ---------- */
-.admin__generar {
-  margin-bottom: 1.5rem;
-}
-
 .admin__lista {
   display: grid;
   gap: 0.75rem;
@@ -2758,35 +2730,6 @@ html {
   font-size: 0.95rem;
 }
 
-/* Fila de estado y publicar, arriba del formulario del caso */
-.admin__fila--caso {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-/* Imagen del caso */
-.admin__imagen-bloque {
-  display: grid;
-  gap: 1rem;
-  margin: 0 0 1rem;
-  padding: 1.6rem;
-  background: rgba(16, 28, 38, 0.6);
-  border: 1px solid var(--inicio-borde);
-  border-radius: 2px;
-}
-
-.admin__imagen {
-  aspect-ratio: 21 / 8;
-  border: 1px solid var(--inicio-borde);
-  border-radius: 2px;
-  background-position: center;
-  background-size: cover;
-}
-
-.admin__imagen-bloque > .btn {
-  justify-self: start;
-}
 
 /* El botón del input de archivo, igual a los botones secundarios */
 .panel__campo input[type='file'] {
@@ -2830,10 +2773,6 @@ html {
   color: var(--ambar);
 }
 
-.admin__grupo > .panel__salir {
-  justify-self: start;
-  margin-left: 0;
-}
 
 .admin__pista {
   display: grid;
@@ -2865,29 +2804,6 @@ html {
   text-transform: uppercase;
 }
 
-.admin__culpable {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--inicio-borde);
-  border-radius: 2px;
-  color: var(--inicio-suave);
-  cursor: pointer;
-  transition:
-    border-color 0.2s,
-    color 0.2s;
-}
-
-.admin__culpable:has(input:checked) {
-  border-color: rgba(192, 87, 74, 0.6);
-  color: #f6cbc4;
-}
-
-.admin__culpable input {
-  width: auto;
-  accent-color: var(--rojo);
-}
 
 /* ---------- Subir imagen (caso y sospechosos) ---------- */
 .subir-imagen {
@@ -3504,4 +3420,14 @@ html {
 /* Insignia del admin en el nav: celeste, para distinguirla de los planes */
 .panel__insignia--admin {
   color: var(--celeste);
+}
+
+/* Propuesta de la IA: sospechosos, evidencias y pistas en tres columnas */
+.ficha__datos.nuevo__datos {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Usuarios: la tarjeta no necesita todo el ancho */
+.usuarios__tarjeta {
+  max-width: 34rem;
 }

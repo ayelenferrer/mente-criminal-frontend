@@ -158,14 +158,19 @@ const CasoAdminPage = () => {
     dispatch(reemplazarCaso(casoEditado));
   };
 
+  // Guarda el formulario en la API y lo deja "limpio" con lo que quedó guardado
+  const guardarDatos = async (datos) => {
+    const respuesta = await api.patch(`/casos/${id}`, cuerpoParaApi(datos));
+    actualizarCaso(respuesta.data.casoEditado);
+    reset(camposEditables(respuesta.data.casoEditado));
+  };
+
   const onSubmit = async (datos) => {
     setError("");
     setMensajeExito("");
 
     try {
-      const respuesta = await api.patch(`/casos/${id}`, cuerpoParaApi(datos));
-      actualizarCaso(respuesta.data.casoEditado);
-      reset(camposEditables(respuesta.data.casoEditado));
+      await guardarDatos(datos);
       setMensajeExito("Cambios guardados.");
     } catch (err) {
       setError(
@@ -174,20 +179,33 @@ const CasoAdminPage = () => {
     }
   };
 
-  const publicar = async () => {
-    setPublicando(true);
+  // Si llegan datos del formulario, primero se guardan y después se publica
+  const guardarYPublicar = async (datos) => {
     setError("");
     setMensajeExito("");
+    setPublicando(true);
 
     try {
+      if (datos) await guardarDatos(datos);
       const respuesta = await api.patch(`/casos/${id}/publicar`);
       actualizarCaso(respuesta.data.casoPublicado);
+      setMensajeExito("Caso publicado: ya lo ven los jugadores.");
     } catch (err) {
       setError(err.response?.data?.message || "No se pudo publicar el caso.");
     } finally {
       setPublicando(false);
     }
   };
+
+  // Con cambios pendientes, handleSubmit los valida antes de guardar y publicar
+  const publicar = () => {
+    if (isDirty) {
+      handleSubmit(guardarYPublicar)();
+    } else {
+      guardarYPublicar();
+    }
+  };
+
 
   if (cargando) return <Cargando texto="Abriendo el caso…" forma="tarjetas" />;
 
@@ -581,16 +599,21 @@ const CasoAdminPage = () => {
                 type="button"
                 className="admin__accion"
                 onClick={publicar}
-                disabled={publicando || isDirty}
+                disabled={publicando || isSubmitting || (isDirty && !isValid)}
               >
-                {publicando ? "Publicando..." : "Publicar caso"}
+                {publicando
+                  ? "Publicando..."
+                  : isDirty
+                    ? "Guardar y publicar"
+                    : "Publicar caso"}
               </button>
             )}
-            {esBorrador && isDirty && (
+            {esBorrador && isDirty && !isValid && (
               <p className="admin__ayuda">
-                Guardá los cambios antes de publicar.
+                Corregí los errores del formulario para poder publicar.
               </p>
             )}
+
 
             {mensajeExito && (
               <p className="panel__exito panel__aviso-temporal" role="status">

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 import { useForm } from 'react-hook-form'
 import { joiResolver } from '@hookform/resolvers/joi'
@@ -16,17 +16,18 @@ const IDEAS = [
   'Un incendio sospechoso en una bodega',
 ]
 
-// La IA arma el caso completo y lo guarda como borrador
+// La IA propone un caso (POST /casos/generar) y el admin decide si guardarlo (POST /casos)
 const GenerarCasoIA = () => {
   const dispatch = useDispatch()
+  const navigate = useNavigate()
   const categorias = useSelector((state) => state.categorias.items)
   const [mensajeError, setMensajeError] = useState('')
-  const [casoNuevo, setCasoNuevo] = useState(null)
+  const [propuesta, setPropuesta] = useState(null)
+  const [guardando, setGuardando] = useState(false)
 
   const {
     register,
     handleSubmit,
-    reset,
     setValue,
     formState: { errors, isValid, isSubmitting },
   } = useForm({
@@ -35,20 +36,40 @@ const GenerarCasoIA = () => {
     defaultValues: { categoria: '', dificultad: '', tema: '' },
   })
 
-  const onSubmit = async (datos) => {
+  const generar = async (datos) => {
     setMensajeError('')
-    setCasoNuevo(null)
+    setPropuesta(null)
 
     try {
       const respuesta = await api.post('/casos/generar', datos)
-      dispatch(agregarCaso(respuesta.data.casoGuardado))
-      setCasoNuevo(respuesta.data.casoGuardado)
-      reset()
+      setPropuesta(respuesta.data.casoPropuesto)
     } catch (err) {
       setMensajeError(
         err.response?.data?.message || 'No se pudo generar el caso. Intentá nuevamente.',
       )
     }
+  }
+
+  // Recién acá el caso se guarda: queda como borrador y abrimos el editor
+  const guardar = async () => {
+    setMensajeError('')
+    setGuardando(true)
+
+    try {
+      const respuesta = await api.post('/casos', propuesta)
+      const casoGuardado = respuesta.data.casoGuardado
+      dispatch(agregarCaso(casoGuardado))
+      navigate(`/dashboard/admin/casos/${casoGuardado._id}`)
+    } catch (err) {
+      setMensajeError(err.response?.data?.message || 'No se pudo guardar el caso.')
+      setGuardando(false)
+    }
+  }
+
+  // Vuelve al formulario con los mismos datos, por si se quiere generar otra propuesta
+  const descartar = () => {
+    setPropuesta(null)
+    setMensajeError('')
   }
 
   const elegirIdea = (idea) => {
@@ -83,34 +104,67 @@ const GenerarCasoIA = () => {
     )
   }
 
-  if (casoNuevo) {
+  if (propuesta) {
+    const culpable = propuesta.sospechosos.find((sospechoso) => sospechoso.esCulpable)
+
     return (
       <section className="panel__tarjeta panel__premium nuevo__resultado">
-        <p className="panel__premium-insignia">Borrador</p>
-        <h2 className="panel__tarjeta-titulo">Caso generado</h2>
-        <h3 className="nuevo__titulo">{casoNuevo.titulo}</h3>
+        <p className="panel__premium-insignia">Propuesta</p>
+        <h2 className="panel__tarjeta-titulo">La IA propone este caso</h2>
+        <h3 className="nuevo__titulo">{propuesta.titulo}</h3>
         <p className="panel__texto">
-          {casoNuevo.ubicacion} · {ETIQUETAS_DIFICULTAD[casoNuevo.dificultad]}
+          {propuesta.ubicacion} · {ETIQUETAS_DIFICULTAD[propuesta.dificultad]}
         </p>
-        <p className="panel__texto nuevo__intro">{casoNuevo.introduccion}</p>
+        <p className="panel__texto nuevo__intro">{propuesta.introduccion}</p>
 
-        <dl className="ficha__datos">
+        <dl className="ficha__datos nuevo__datos">
           <div>
             <dt>Sospechosos</dt>
-            <dd>{casoNuevo.sospechosos?.length ?? 0}</dd>
+            <dd>{propuesta.sospechosos.length}</dd>
           </div>
           <div>
             <dt>Evidencias</dt>
-            <dd>{casoNuevo.evidencias?.length ?? 0}</dd>
+            <dd>{propuesta.evidencias.length}</dd>
+          </div>
+          <div>
+            <dt>Pistas</dt>
+            <dd>{propuesta.pistas?.length ?? 0}</dd>
           </div>
         </dl>
 
+        <p className="panel__texto">
+          <strong>Sospechosos:</strong>{' '}
+          {propuesta.sospechosos.map((sospechoso) => sospechoso.nombre).join(', ')}.
+          {culpable && (
+            <>
+              {' '}
+              <strong>Culpable:</strong> {culpable.nombre}.
+            </>
+          )}
+        </p>
+
+        <p className="admin__ayuda">
+          Todavía no se guardó. Si te gusta, guardalo como borrador para revisarlo, sumar las
+          fotos y publicarlo.
+        </p>
+
+        {mensajeError && (
+          <p className="auth__error" role="alert">
+            {mensajeError}
+          </p>
+        )}
+
         <div className="ficha__acciones">
-          <Link to={`/dashboard/admin/casos/${casoNuevo._id}`} className="btn admin__btn">
-            Revisar, sumar fotos y publicar →
-          </Link>
-          <button type="button" className="ficha__btn-texto" onClick={() => setCasoNuevo(null)}>
-            Generar otro
+          <button type="button" className="btn admin__btn" onClick={guardar} disabled={guardando}>
+            {guardando ? 'Guardando...' : 'Guardar como borrador'}
+          </button>
+          <button
+            type="button"
+            className="ficha__btn-texto"
+            onClick={descartar}
+            disabled={guardando}
+          >
+            Descartar y generar otro
           </button>
         </div>
       </section>
@@ -121,7 +175,7 @@ const GenerarCasoIA = () => {
     <section className="panel__tarjeta">
       <h2 className="panel__tarjeta-titulo">Generar un caso con IA</h2>
 
-      <form className="panel__form nuevo__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <form className="panel__form nuevo__form" onSubmit={handleSubmit(generar)} noValidate>
         <div className="panel__campo">
           <label htmlFor="categoria">Categoría</label>
           <select id="categoria" {...register('categoria')}>
@@ -180,7 +234,7 @@ const GenerarCasoIA = () => {
         )}
 
         <button type="submit" className="btn" disabled={!isValid}>
-          Generar caso
+          Generar propuesta
         </button>
       </form>
     </section>

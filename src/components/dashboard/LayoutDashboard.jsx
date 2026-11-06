@@ -50,7 +50,13 @@ const SECCIONES_ADMIN = [
     texto: 'Categorías',
     carga: { texto: 'Ordenando las categorías…', forma: 'tarjetas' },
   },
+  {
+    ruta: '/dashboard/admin/usuarios',
+    texto: 'Usuarios',
+    carga: { texto: 'Abriendo el registro de usuarios…', forma: 'tarjetas' },
+  },
 ]
+
 
 // El jugador necesita sus investigaciones y los casos publicados;
 // el admin, todos los casos (también los borradores) y las categorías
