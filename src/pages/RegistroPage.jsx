@@ -37,27 +37,19 @@ const RegistroPage = () => {
       setEmailRegistrado(datos.email)
       setRegistroExitoso(true)
     } catch (error) {
-      const estado = error.response?.status
-      const mensajeAPI = error.response?.data?.message
-
-      let mensaje = 'No se pudo crear la cuenta. Intentá nuevamente.'
-
-      if (estado === 400) {
-        mensaje =
-          'Revisá los datos ingresados. Verificá que el nombre, el correo y la contraseña cumplan los requisitos.'
-      } else if (estado === 409) {
-        mensaje = 'Ya existe una cuenta registrada con ese correo electrónico.'
-      } else if (!error.response) {
-        mensaje =
-          'No se pudo conectar con el servidor. Revisá tu conexión e intentá nuevamente.'
-      } else if (mensajeAPI) {
-        mensaje = mensajeAPI
+      // La API responde "Usuario ya existe": acá lo decimos más claro
+      if (error.response?.status === 409) {
+        setMensajeError('Ya existe una cuenta registrada con ese correo electrónico.')
+        return
       }
 
-      setMensajeError(mensaje)
+      // El interceptor de api.js ya completa el mensaje: los detalles de Joi en un 400
+      // y el aviso de "sin conexión" si la API no responde
+      setMensajeError(
+        error.response?.data?.message || 'No se pudo crear la cuenta. Intentá nuevamente.',
+      )
     }
   }
-
   const reenviarConfirmacion = async () => {
     setMensajeReenvio('')
     setReenviando(true)
@@ -69,12 +61,12 @@ const RegistroPage = () => {
 
       setMensajeReenvio(
         respuesta.data?.message ||
-          'Si el correo corresponde a una cuenta registrada, recibirás las instrucciones de confirmación.',
+        'Si el correo corresponde a una cuenta registrada, recibirás las instrucciones de confirmación.',
       )
     } catch (error) {
       setMensajeReenvio(
         error.response?.data?.message ||
-          'No se pudo solicitar el reenvío. Intentá nuevamente.',
+        'No se pudo solicitar el reenvío. Intentá nuevamente.',
       )
     } finally {
       setReenviando(false)

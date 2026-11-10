@@ -8,6 +8,7 @@ const ResumenPage = () => {
   const usuario = useSelector((state) => state.auth.usuario)
   const investigaciones = useSelector((state) => state.investigaciones.items)
 
+
   const enCurso = investigaciones.filter((i) => i.estado === 'en_curso').length
   const resueltas = investigaciones.length - enCurso
   const correctas = investigaciones.filter(

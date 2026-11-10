@@ -14,3 +14,9 @@ export const ETIQUETAS_DIFICULTAD = {
   medio: 'Medio',
   dificil: 'Difícil',
 }
+
+export const ETIQUETAS_ESTADO_CASO = {
+  borrador: 'Borrador',
+  publicado: 'Publicado',
+  archivado: 'Archivado',
+}

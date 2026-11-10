@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { cerrarSesion } from './authSlice.js'
 
 const initialState = {
   items: [],
@@ -25,6 +26,10 @@ const investigacionesSlice = createSlice({
         i._id === action.payload._id ? action.payload : i,
       )
     },
+  },
+  // Al cerrar sesión se vacía: el próximo usuario no ve datos del anterior
+  extraReducers: (builder) => {
+    builder.addCase(cerrarSesion, () => initialState)
   },
 })
 

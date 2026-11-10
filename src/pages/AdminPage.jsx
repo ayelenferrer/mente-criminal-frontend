@@ -1,86 +1,80 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { useDispatch, useSelector } from 'react-redux'
-import api from '../api/api.js'
-import { quitarCaso } from '../features/casosSlice.js'
-import { ETIQUETAS_DIFICULTAD } from '../utils/constantes.js'
-import GenerarCasoIA from '../components/admin/GenerarCasoIA.jsx'
+import { useSelector } from 'react-redux'
+import FilaCaso from '../components/admin/FilaCaso.jsx'
+
+const FILTROS = [
+  { valor: '', texto: 'Todos' },
+  { valor: 'publicado', texto: 'Publicados' },
+  { valor: 'borrador', texto: 'Borradores' },
+  { valor: 'archivado', texto: 'Archivados' },
+]
+
+// "1 publicado" / "3 publicados"
+const contarTexto = (cantidad, singular, plural) =>
+  `${cantidad} ${cantidad === 1 ? singular : plural}`
 
 const AdminPage = () => {
-  const dispatch = useDispatch()
+  const [filtro, setFiltro] = useState('')
   const casos = useSelector((state) => state.casos.items)
-  const [ocupado, setOcupado] = useState(null)
-  const [error, setError] = useState('')
+  const categorias = useSelector((state) => state.categorias.items)
 
-  const publicados = casos.filter((caso) => caso.estado === 'publicado').length
-  const borradores = casos.length - publicados
+  const contar = (estado) => casos.filter((caso) => caso.estado === estado).length
+  const visibles = filtro ? casos.filter((caso) => caso.estado === filtro) : casos
 
-  const eliminar = async (caso) => {
-    if (!window.confirm(`¿Eliminar "${caso.titulo}"? No se puede deshacer.`)) return
-
-    setOcupado(caso._id)
-    setError('')
-    try {
-      await api.delete(`/casos/${caso._id}`)
-      dispatch(quitarCaso(caso._id))
-    } catch (err) {
-      setError(err.response?.data?.message || 'No se pudo eliminar el caso.')
-    } finally {
-      setOcupado(null)
-    }
-  }
+  // El caso guarda solo el id de su categoría: buscamos el nombre en la lista
+  const buscarCategoria = (id) => categorias.find((categoria) => categoria._id === id)
 
   return (
     <>
-      <header className="panel__encabezado">
-        <p className="inicio__eyebrow">Administración</p>
-        <h1 className="panel__titulo">Casos</h1>
-        <p className="panel__bajada">
-          {publicados} publicados · {borradores} en borrador
-        </p>
+      <header className="panel__encabezado admin__encabezado">
+        <div>
+          <p className="inicio__eyebrow">Administración</p>
+          <h1 className="panel__titulo">Casos</h1>
+          <p className="panel__bajada">
+            {contarTexto(contar('publicado'), 'publicado', 'publicados')} ·{' '}
+            {contarTexto(contar('borrador'), 'borrador', 'borradores')} ·{' '}
+            {contarTexto(contar('archivado'), 'archivado', 'archivados')}
+          </p>
+        </div>
+        <Link to="/dashboard/admin/nuevo" className="btn">
+          Nuevo caso
+        </Link>
       </header>
 
-        <GenerarCasoIA />
-
-      {error && (
-        <p className="auth__error" role="alert">
-          {error}
-        </p>
-      )}
-
       {casos.length === 0 ? (
-        <p className="panel__estado">Todavía no hay casos cargados.</p>
+        <div className="panel__vacio admin__vacio">
+          <p>Todavía no hay casos. Generá el primero con ayuda de la IA.</p>
+          <Link to="/dashboard/admin/nuevo" className="btn">
+            Crear el primer caso
+          </Link>
+        </div>
       ) : (
-        <ul className="admin__lista">
-          {casos.map((caso) => (
-            <li key={caso._id} className="admin__fila">
-              <div className="admin__datos">
-                <h2 className="admin__titulo">{caso.titulo}</h2>
-                <p className="admin__detalle">
-                  {caso.ubicacion} · {ETIQUETAS_DIFICULTAD[caso.dificultad]}
-                </p>
-              </div>
+        <>
+          <div className="panel__filtro" role="group" aria-label="Filtrar por estado">
+            {FILTROS.map((opcion) => (
+              <button
+                key={opcion.valor || 'todos'}
+                type="button"
+                className="panel__chip"
+                aria-pressed={filtro === opcion.valor}
+                onClick={() => setFiltro(opcion.valor)}
+              >
+                {opcion.texto}
+              </button>
+            ))}
+          </div>
 
-              <span className={`admin__estado admin__estado--${caso.estado}`}>
-                {caso.estado === 'publicado' ? 'Publicado' : 'Borrador'}
-              </span>
-
-              <div className="admin__acciones">
-                <Link to={`/dashboard/admin/casos/${caso._id}`} className="btn">
-                  Editar
-                </Link>
-                <button
-                  type="button"
-                  className="panel__salir"
-                  onClick={() => eliminar(caso)}
-                  disabled={ocupado === caso._id}
-                >
-                  Eliminar
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
+          {visibles.length === 0 ? (
+            <p className="panel__vacio">No hay casos con este estado.</p>
+          ) : (
+            <ul className="admin__lista">
+              {visibles.map((caso) => (
+                <FilaCaso key={caso._id} caso={caso} categoria={buscarCategoria(caso.categoria)} />
+              ))}
+            </ul>
+          )}
+        </>
       )}
     </>
   )
