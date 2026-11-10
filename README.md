@@ -1,16 +1,76 @@
-# React + Vite
+# Mente Criminal · Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Juego web de investigación criminal. El jugador elige un caso, analiza sospechosos y evidencias, pide pistas, pone a prueba su hipótesis con IA y acusa al culpable. El administrador genera los casos con IA, los revisa y los publica.
 
-Currently, two official plugins are available:
+Obligatorio 2 de **Desarrollo Full Stack integrado con IA** (Universidad ORT Uruguay). Consume la API REST del Obligatorio 1.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **App publicada:** https://mente-criminal-frontend.vercel.app/
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** + **Vite**
+- **Redux Toolkit**: estado global de la sesión, investigaciones, casos y categorías
+- **React Router**: rutas públicas, privadas, de jugador y de administrador
+- **React Hook Form** + **Joi**: formularios con validación en el front
+- **Axios**: instancia única con interceptores (token, sesión vencida y mensajes de error)
+- **Chart.js**: gráficos de uso del plan e investigaciones por estado
+- Deploy en **Vercel**
 
-## Expanding the ESLint configuration
+## Cómo correrlo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+2. Crear un archivo `.env` en la raíz con la URL de la API:
+   ```
+   VITE_API_URL=https://mente-criminal-api.vercel.app/v1
+   ```
+3. Levantar el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+
+| Script | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Genera la versión compilada en `dist/` |
+| `npm run preview` | Sirve localmente la versión compilada |
+| `npm run lint` | Revisa el código con ESLint |
+
+## Funcionalidades
+
+**Acceso**
+- Registro con repetir contraseña, confirmación por correo e ingreso automático al confirmar.
+- Login y logout. Si el token vence, la sesión se cierra sola y se borran los datos del usuario anterior.
+
+**Jugador**
+- **Resumen:** métricas, uso del plan (gráfico), investigaciones por estado (gráfico) y alta rápida de investigación.
+- **Casos:** catálogo de casos publicados, con filtro por dificultad.
+- **Mis investigaciones:** listado con filtro por estado y paginación, edición inline de notas y eliminación con confirmación.
+- **Jugar un caso:** sospechosos con foto, evidencias, hasta 3 pistas, análisis de hipótesis con IA, veredicto y solución.
+- **Plan:** comparación Plus / Premium y cambio a premium. El plan Plus permite hasta 4 investigaciones.
+
+**Administrador**
+- **Casos:** listado con filtro por estado; publicar, archivar, desarchivar, editar y eliminar.
+- **Nuevo caso:** la IA propone un caso y el administrador decide si guardarlo.
+- **Editor de caso:** datos, sospechosos (con foto), culpable, evidencias, pistas, solución e imagen principal.
+- **Categorías:** crear, editar y eliminar.
+- **Usuarios:** eliminar cuentas por correo.
+
+## Estructura
+
+```
+src/
+├── api/          Instancia de axios e interceptores
+├── components/
+│   ├── admin/      Componentes del panel de administrador
+│   ├── dashboard/  Componentes del panel del jugador y el layout
+│   └── inicio/     Portada
+├── features/     Slices de Redux (auth, investigaciones, casos, categorías)
+├── pages/        Una página por ruta
+├── store/        Configuración del store
+├── utils/        Constantes y lectura del token
+└── validators/   Esquemas Joi de los formularios
+```
+
