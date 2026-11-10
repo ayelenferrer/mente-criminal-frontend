@@ -2684,6 +2684,18 @@ html {
   }
 }
 
+/* Filas de casos: columnas de ancho fijo para que la etiqueta de estado
+   quede alineada aunque cada fila tenga distintos botones */
+@media (min-width: 760px) {
+  .admin__fila--caso {
+    grid-template-columns: 1fr 7rem 19rem;
+  }
+
+  .admin__fila--caso .admin__acciones {
+    justify-content: flex-end;
+  }
+}
+
 .admin__titulo {
   margin: 0;
   font-size: 1.25rem;
@@ -2716,6 +2728,22 @@ html {
 
 .admin__estado--borrador {
   color: var(--inicio-suave);
+}
+
+.admin__estado--archivado {
+  color: var(--ambar);
+}
+
+/* Botón rojo para archivar: saca el caso de circulación */
+.inicio .btn.btn--peligro:not(:disabled) {
+  background: var(--rojo);
+  color: #fff;
+  box-shadow: 0 12px 32px -14px rgba(192, 87, 74, 0.75);
+}
+
+.inicio .btn.btn--peligro:hover:not(:disabled) {
+  background: #d0685a;
+  box-shadow: 0 16px 36px -14px rgba(192, 87, 74, 0.9);
 }
 
 .admin__acciones {

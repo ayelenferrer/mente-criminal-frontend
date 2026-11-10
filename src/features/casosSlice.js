@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { cerrarSesion } from './authSlice.js'
 
 const initialState = {
   items: [],
@@ -23,6 +24,10 @@ const casosSlice = createSlice({
     agregarCaso: (state, action) => {
       state.items.unshift(action.payload)
     },
+  },
+  // Al cerrar sesión se vacía: el admin ve borradores que un jugador no debe ver
+  extraReducers: (builder) => {
+    builder.addCase(cerrarSesion, () => initialState)
   },
 })
 

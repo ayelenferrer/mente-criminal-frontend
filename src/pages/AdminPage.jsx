@@ -7,15 +7,19 @@ const FILTROS = [
   { valor: '', texto: 'Todos' },
   { valor: 'publicado', texto: 'Publicados' },
   { valor: 'borrador', texto: 'Borradores' },
+  { valor: 'archivado', texto: 'Archivados' },
 ]
+
+// "1 publicado" / "3 publicados"
+const contarTexto = (cantidad, singular, plural) =>
+  `${cantidad} ${cantidad === 1 ? singular : plural}`
 
 const AdminPage = () => {
   const [filtro, setFiltro] = useState('')
   const casos = useSelector((state) => state.casos.items)
   const categorias = useSelector((state) => state.categorias.items)
 
-  const publicados = casos.filter((caso) => caso.estado === 'publicado').length
-  const borradores = casos.length - publicados
+  const contar = (estado) => casos.filter((caso) => caso.estado === estado).length
   const visibles = filtro ? casos.filter((caso) => caso.estado === filtro) : casos
 
   // El caso guarda solo el id de su categoría: buscamos el nombre en la lista
@@ -28,8 +32,9 @@ const AdminPage = () => {
           <p className="inicio__eyebrow">Administración</p>
           <h1 className="panel__titulo">Casos</h1>
           <p className="panel__bajada">
-            {publicados} {publicados === 1 ? 'publicado' : 'publicados'} · {borradores}{' '}
-            {borradores === 1 ? 'borrador' : 'borradores'}
+            {contarTexto(contar('publicado'), 'publicado', 'publicados')} ·{' '}
+            {contarTexto(contar('borrador'), 'borrador', 'borradores')} ·{' '}
+            {contarTexto(contar('archivado'), 'archivado', 'archivados')}
           </p>
         </div>
         <Link to="/dashboard/admin/nuevo" className="btn">

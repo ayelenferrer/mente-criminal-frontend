@@ -7,6 +7,7 @@ import Contenedor from "./components/Contenedor.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import PublicRoute from "./components/PublicRoute.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
+import JugadorRoute from "./components/JugadorRoute.jsx";
 import LayoutDashboard from "./components/dashboard/LayoutDashboard.jsx";
 
 // Páginas
@@ -45,20 +46,22 @@ const App = () => {
             {/* Rutas privadas: sin sesión, llevan al login */}
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<LayoutDashboard />}>
-                {/* Jugador */}
-                <Route index element={<ResumenPage />} />
-                <Route path="casos" element={<CasosDisponiblesPage />} />
-                <Route
-                  path="investigaciones"
-                  element={<MisInvestigacionesPage />}
-                />
-                <Route
-                  path="investigaciones/:id"
-                  element={<InvestigacionPage />}
-                />
-                <Route path="plan" element={<PlanPage />} />
+                {/* Jugador: el admin vuelve a su panel */}
+                <Route element={<JugadorRoute />}>
+                  <Route index element={<ResumenPage />} />
+                  <Route path="casos" element={<CasosDisponiblesPage />} />
+                  <Route
+                    path="investigaciones"
+                    element={<MisInvestigacionesPage />}
+                  />
+                  <Route
+                    path="investigaciones/:id"
+                    element={<InvestigacionPage />}
+                  />
+                  <Route path="plan" element={<PlanPage />} />
+                </Route>
 
-                {/* Admin: el resto vuelve al dashboard */}
+                {/* Admin: el jugador vuelve al dashboard */}
                 <Route element={<AdminRoute />}>
                   <Route
                     path="admin"

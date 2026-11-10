@@ -410,7 +410,19 @@ const InvestigacionPage = () => {
 
             {solucion && (
               <>
-                <p className="inv__rotulo">Cómo se resolvió</p>
+                <p className="inv__rotulo">Solución</p>
+
+                {solucion.culpable && (
+                  <div className="inv__acusado">
+                    <FotoSospechoso sospechoso={solucion.culpable} chica />
+                    <strong>
+                      {investigacion.estado === 'resuelto_correcto'
+                        ? `${solucion.culpable.nombre} era el culpable`
+                        : `El culpable era ${solucion.culpable.nombre}`}
+                    </strong>
+                  </div>
+                )}
+
                 <p className="inv__texto">
                   <strong>Móvil:</strong> {solucion.motivo}
                 </p>

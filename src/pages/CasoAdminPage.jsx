@@ -6,7 +6,7 @@ import { joiResolver } from "@hookform/resolvers/joi";
 import api from "../api/api.js";
 import { reemplazarCaso } from "../features/casosSlice.js";
 import { esquemaEditarCaso } from "../validators/casos.validators.js";
-import { ETIQUETAS_DIFICULTAD, MAX_PISTAS } from "../utils/constantes.js";
+import { ETIQUETAS_DIFICULTAD, ETIQUETAS_ESTADO_CASO, MAX_PISTAS } from "../utils/constantes.js";
 import ImagenCaso from "../components/admin/ImagenCaso.jsx";
 import SubirImagen from "../components/admin/SubirImagen.jsx";
 import Cargando from "../components/dashboard/Cargando.jsx";
@@ -52,6 +52,14 @@ const camposEditables = (caso) => {
   };
 };
 
+// Qué significa cada estado para el admin
+const TEXTOS_ESTADO = {
+  borrador: "Los jugadores todavía no lo ven. Revisalo, sumá las fotos y publicalo.",
+  publicado: "Ya está disponible para los jugadores.",
+  archivado:
+    "No aparece para iniciar investigaciones nuevas. Quienes ya lo empezaron pueden terminarlo.",
+};
+
 // Lo que espera la API: pistas como textos y esCulpable en cada sospechoso
 const cuerpoParaApi = ({ culpable, ...datos }) => ({
   ...datos,
@@ -71,6 +79,7 @@ const CasoAdminPage = () => {
   const [error, setError] = useState("");
   const [mensajeExito, setMensajeExito] = useState("");
   const [publicando, setPublicando] = useState(false);
+  const [archivando, setArchivando] = useState(false);
 
   // El aviso de éxito se va solo a los 4 segundos (lo que dura su animación en el CSS)
   useEffect(() => {
@@ -206,6 +215,23 @@ const CasoAdminPage = () => {
     }
   };
 
+  // Archivar no toca los cambios sin guardar del formulario
+  const archivar = async () => {
+    setError("");
+    setMensajeExito("");
+    setArchivando(true);
+
+    try {
+      const respuesta = await api.patch(`/casos/${id}/archivar`);
+      actualizarCaso(respuesta.data.casoArchivado);
+      setMensajeExito("Caso archivado: ya no se pueden iniciar investigaciones nuevas.");
+    } catch (err) {
+      setError(err.response?.data?.message || "No se pudo archivar el caso.");
+    } finally {
+      setArchivando(false);
+    }
+  };
+
 
   if (cargando) return <Cargando texto="Abriendo el caso…" forma="tarjetas" />;
 
@@ -223,6 +249,16 @@ const CasoAdminPage = () => {
   }
 
   const esBorrador = caso.estado === "borrador";
+  const esArchivado = caso.estado === "archivado";
+  const ocupado = publicando || isSubmitting || archivando;
+
+  // Publicar un borrador o desarchivar un archivado usan el mismo endpoint
+  const verbo = esArchivado ? "Desarchivar" : "Publicar";
+  const textoPublicar = publicando
+    ? `${esArchivado ? "Desarchivando" : "Publicando"}...`
+    : isDirty
+      ? `Guardar y ${verbo.toLowerCase()}`
+      : `${verbo} caso`;
 
   return (
     <>
@@ -575,43 +611,46 @@ const CasoAdminPage = () => {
         {/* Barra lateral fija: estado, guardar e imagen principal */}
         <aside className="admin__lateral">
           <section className="panel__tarjeta admin__estado-caso">
-            <h2 className="panel__tarjeta-titulo">Estado</h2>
+                        <h2 className="panel__tarjeta-titulo">Estado</h2>
             <span className={`admin__estado admin__estado--${caso.estado}`}>
-              {esBorrador ? "Borrador" : "Publicado"}
+              {ETIQUETAS_ESTADO_CASO[caso.estado]}
             </span>
-            <p className="panel__texto">
-              {esBorrador
-                ? "Los jugadores todavía no lo ven. Revisalo, sumá las fotos y publicalo."
-                : "Ya está disponible para los jugadores."}
-            </p>
+            <p className="panel__texto">{TEXTOS_ESTADO[caso.estado]}</p>
 
             <button
               type="submit"
               form={ID_FORMULARIO}
               className="btn"
-              disabled={!isValid || !isDirty || isSubmitting}
+              disabled={!isValid || !isDirty || ocupado}
             >
               {isSubmitting ? "Guardando..." : "Guardar cambios"}
             </button>
 
-            {esBorrador && (
+            {(esBorrador || esArchivado) && (
               <button
                 type="button"
                 className="admin__accion"
                 onClick={publicar}
-                disabled={publicando || isSubmitting || (isDirty && !isValid)}
+                disabled={ocupado || (isDirty && !isValid)}
               >
-                {publicando
-                  ? "Publicando..."
-                  : isDirty
-                    ? "Guardar y publicar"
-                    : "Publicar caso"}
+                {textoPublicar}
               </button>
             )}
-            {esBorrador && isDirty && !isValid && (
+            {(esBorrador || esArchivado) && isDirty && !isValid && (
               <p className="admin__ayuda">
-                Corregí los errores del formulario para poder publicar.
+                Corregí los errores del formulario para poder {verbo.toLowerCase()}.
               </p>
+            )}
+
+            {caso.estado === "publicado" && (
+              <button
+                type="button"
+                className="btn btn--peligro"
+                onClick={archivar}
+                disabled={ocupado}
+              >
+                {archivando ? "Archivando..." : "Archivar caso"}
+              </button>
             )}
 
 

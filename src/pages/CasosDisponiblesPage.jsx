@@ -18,6 +18,7 @@ const CasosDisponiblesPage = () => {
 
   const limiteAlcanzado = plan === 'plus' && usadas >= LIMITE_PLUS
   const visibles = dificultad ? casos.filter((caso) => caso.dificultad === dificultad) : casos
+  const abiertos = casos.filter((caso) => caso.estado === 'publicado').length
 
   // Si ya hay una investigación de ese caso, la tarjeta ofrece continuarla
   const buscarInvestigacion = (idCaso) =>
@@ -29,7 +30,7 @@ const CasosDisponiblesPage = () => {
         <p className="inicio__eyebrow">Casos disponibles</p>
         <h1 className="panel__titulo">Elegí tu próximo caso</h1>
         <p className="panel__bajada">
-          {casos.length} {casos.length === 1 ? 'caso abierto' : 'casos abiertos'} esperando
+          {abiertos} {abiertos === 1 ? 'caso abierto' : 'casos abiertos'} esperando
           un detective.
         </p>
       </header>

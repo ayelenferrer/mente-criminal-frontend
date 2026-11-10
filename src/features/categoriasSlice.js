@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { cerrarSesion } from './authSlice.js'
 
 const initialState = {
   items: [],
@@ -23,6 +24,10 @@ const categoriasSlice = createSlice({
     quitarCategoria: (state, action) => {
       state.items = state.items.filter((categoria) => categoria._id !== action.payload)
     },
+  },
+  // Al cerrar sesión se vacía junto con el resto del estado
+  extraReducers: (builder) => {
+    builder.addCase(cerrarSesion, () => initialState)
   },
 })
 

@@ -15,6 +15,7 @@ const AltaInvestigacion = () => {
   const plan = useSelector((state) => state.auth.usuario?.plan)
   const usadas = useSelector((state) => state.investigaciones.usadas)
   const casos = useSelector((state) => state.casos.items)
+  const investigaciones = useSelector((state) => state.investigaciones.items)
 
   const {
     register,
@@ -29,6 +30,11 @@ const AltaInvestigacion = () => {
   })
 
   const limiteAlcanzado = plan === 'plus' && usadas >= LIMITE_PLUS
+
+  // Solo los casos que el jugador todavía no empezó (los que ya tiene se continúan desde "Casos")
+  const casosNuevos = casos.filter(
+    (caso) => !investigaciones.some((investigacion) => investigacion.caso === caso._id),
+  )
 
   const onSubmit = async (datos) => {
     setMensajeError('')
@@ -65,11 +71,28 @@ const AltaInvestigacion = () => {
     )
   }
 
+  // No hay ningún caso publicado
   if (casos.length === 0) {
     return (
       <section className="panel__tarjeta">
         <h2 className="panel__tarjeta-titulo">Nueva investigación</h2>
         <p className="panel__texto">Todavía no hay casos publicados para investigar.</p>
+      </section>
+    )
+  }
+
+  // Hay casos, pero el jugador ya los empezó todos
+  if (casosNuevos.length === 0) {
+    return (
+      <section className="panel__tarjeta">
+        <h2 className="panel__tarjeta-titulo">Nueva investigación</h2>
+        <p className="panel__texto">
+          Ya empezaste todos los casos publicados. Podés seguir tus investigaciones mientras
+          llegan casos nuevos.
+        </p>
+        <Link to="/dashboard/investigaciones" className="btn admin__btn">
+          Ver mis investigaciones
+        </Link>
       </section>
     )
   }
@@ -90,7 +113,7 @@ const AltaInvestigacion = () => {
           <label htmlFor="caso">Caso a investigar</label>
           <select id="caso" {...register('caso')}>
             <option value="">Elegí un caso</option>
-            {casos.map((caso) => (
+            {casosNuevos.map((caso) => (
               <option key={caso._id} value={caso._id}>
                 {caso.titulo}
               </option>
